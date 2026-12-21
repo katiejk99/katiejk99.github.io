@@ -260,6 +260,86 @@
   const seriesViews = (r) => r.series.reduce((s, ep) => s + ep.views, 0);
   const where = (r) => [r.place !== r.title && r.place !== r.partner && r.place, r.area].filter(Boolean);
 
+  // ---------- reel cards: the Instagram player, then what a brand needs to know ----------
+  // Players load from Instagram's embed.js once a card comes near the screen.
+  // Until then, or if Instagram is blocked, the card shows a colored cover that
+  // links to the reel.
+  let igScript = null;
+  function loadInstagram() {
+    if (window.instgrm) return Promise.resolve();
+    igScript ||= new Promise((ok, fail) => {
+      const s = el("script", { src: "https://www.instagram.com/embed.js", async: true });
+      s.onload = ok;
+      s.onerror = fail;
+      document.body.append(s);
+    });
+    return igScript;
+  }
+  const nearScreen = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        nearScreen.unobserve(en.target);
+        const r = byId[en.target.dataset.reel];
+        // embed.js swaps this blockquote for the player; the cover inside stays if it can't
+        en.target.replaceChildren(
+          el("blockquote", { class: "instagram-media", "data-instgrm-permalink": r.url, "data-instgrm-version": "14" }, ...en.target.childNodes)
+        );
+        loadInstagram()
+          .then(() => window.instgrm?.Embeds.process())
+          .catch(() => {});
+      }),
+    { rootMargin: "800px 0px" }
+  );
+  function player(r) {
+    const fallback = r.url
+      ? el(
+          "a",
+          { class: "ig-fallback", href: r.url, target: "_blank", rel: "noopener", "aria-label": `Watch ${r.title} on Instagram` },
+          cover(r, colorOf(r)),
+          el("span", { class: "ig-watch", text: "Watch on Instagram ↗" })
+        )
+      : cover(r, colorOf(r));
+    const slot = el("div", { class: "player", "data-reel": r.id }, fallback);
+    if (r.url) nearScreen.observe(slot);
+    return slot;
+  }
+  // the numbers under a featured reel's player
+  function keyNumbers(r) {
+    const s = r.stats;
+    const views = r.series ? [`Finale ${short(s.views)} views`, `${short(seriesViews(r))} across ${r.series.length} reels`] : [`${short(s.views)} views`];
+    return [...views, `${short(s.shares)} shares`, `${short(s.saves)} saves`].join(" · ");
+  }
+  // partner: true for the Partner Work cards, which lead with the brand
+  function caption(r, partner) {
+    const q = pullQuote(noteOf(r.id));
+    const name = partner ? r.partner : r.title;
+    return [
+      el("span", { class: "mono card-kind", text: [!partner && picks.includes(r.id) && "Picked for You", ...kindOf(r)].filter(Boolean).join(" · ") }),
+      el("h3", { class: "name", text: name }),
+      el("span", { class: "mono", text: [partner && r.code && `Code ${r.code}`, ...where(r), r.posted && month(r.posted)].filter(Boolean).join(" · ") }),
+      el("span", { class: "nums", text: partner ? leadLine(r) : keyNumbers(r) }),
+      q.text ? el("span", { class: "quote" }, q.marked ? el("mark", { text: q.text }) : q.text) : null,
+      el("button", {
+        type: "button",
+        class: "btn alt open-stats",
+        "aria-label": `${name}: stats and notes`,
+        text: "Stats & Notes →",
+        onclick: () => openReel(r.id, "push"),
+      }),
+    ];
+  }
+  function card(r, partner) {
+    return el("article", { class: "reel", "data-card": r.id }, player(r), el("div", { class: "cap" }, caption(r, partner)));
+  }
+  // Moving a player in the page can reload it, so cards are built once and only
+  // moved when the order changes (moveBefore keeps the player playing where supported).
+  const cards = new Map();
+  function place(grid, node, ref) {
+    if (node.isConnected && grid.moveBefore) grid.moveBefore(node, ref);
+    else grid.insertBefore(node, ref);
+  }
+
   function renderGrid() {
     $$("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === state.filter));
     const list = visible();
@@ -269,34 +349,15 @@
       ? [`${list.length} ${list.length === 1 ? "reel" : "reels"}`, `${short(views)} views`, `${short(shares)} shares`, asOfText].filter(Boolean).join(" · ")
       : "No reels here yet.";
 
-    $("[data-reels]").replaceChildren(
-      ...list.map((r) => {
-        const i = reels.indexOf(r);
-        const frame = cover(r, colorOf(r));
-        if (picks.includes(r.id)) frame.append(el("span", { class: "badge pick", text: "Picked for You" }));
-        else if (r.partner) frame.append(el("span", { class: "badge", text: r.deal || "Collab" }));
-        else if (r.series) frame.append(el("span", { class: "badge", text: `Series · ${r.series.length} Reels` }));
-        const q = pullQuote(noteOf(r.id));
-        return el(
-          "button",
-          {
-            type: "button",
-            class: "reel",
-            style: `--r: ${TILTS[i % TILTS.length]}deg`,
-            "aria-label": `${r.title}. ${short(r.stats.views)} views. Open stats and notes.`,
-            onclick: () => openReel(r.id, "push"),
-          },
-          frame,
-          el(
-            "span",
-            { class: "cap" },
-            el("b", { class: "name", text: r.title }),
-            el("span", { class: "mono", text: [...where(r), r.posted && month(r.posted)].filter(Boolean).join(" · ") }),
-            q.text ? el("span", { class: "quote" }, q.marked ? el("mark", { text: q.text }) : q.text) : null
-          )
-        );
-      })
-    );
+    const grid = $("[data-reels]");
+    list.forEach((r, i) => {
+      if (!cards.has(r.id)) cards.set(r.id, card(r, false));
+      const c = cards.get(r.id);
+      c.hidden = false;
+      $(".cap", c).replaceChildren(...caption(r, false)); // notes can change in edit mode
+      if (grid.children[i] !== c) place(grid, c, grid.children[i] || null);
+    });
+    for (const [id, c] of cards) if (!list.some((r) => r.id === id)) c.hidden = true;
   }
 
   // ---------- one reel's stats and notes ----------
@@ -501,23 +562,7 @@
     $("#partners").remove();
     $('.tabs a[href="#partners"]').remove();
   } else {
-    $("[data-partners]").append(
-      ...collabs.map((r, i) =>
-        el(
-          "a",
-          {
-            class: "partner",
-            href: `#reel-${r.id}`,
-            style: `--c: ${COLORS[colorOf(r) % COLORS.length]}; --r: ${TILTS[i % TILTS.length]}deg`,
-            "aria-label": `${r.partner}, ${kindOf(r).join(", ")}. ${leadLine(r)}. Open stats and notes.`,
-          },
-          el("span", { class: "mono", text: [r.deal, r.via].filter(Boolean).join(" · ") }),
-          el("b", { text: r.partner }),
-          el("span", { class: "lead", text: leadLine(r) }),
-          el("span", { class: "mono", text: [r.code && `Code ${r.code}`, r.posted && month(r.posted), "See the Reel →"].filter(Boolean).join(" · ") })
-        )
-      )
-    );
+    $("[data-partners]").append(...collabs.map((r) => card(r, true)));
     if (also.length) {
       const line = $("[data-also]");
       line.hidden = false;

@@ -21,7 +21,7 @@ than each `?for=` or `&pick=` link you send.
 |---|---|
 | `data.js` | Every number: 2026 reel totals, the median-reel baseline, audience counts, the six featured reels, partner work, packages and rates |
 | `notes.js` | Your written note on each reel, keyed by reel id. `==words==` highlights them; the first highlight also shows on the reel's card |
-| `covers/` (create it) | Optional reel covers, 9:16 JPGs (about 720×1280, under 200 KB), named in each reel's `cover` |
+| `covers/` (create it) | Optional reel covers, 9:16 JPGs (about 720×1280, under 200 KB), named in each reel's `cover`. A cover shows in the pop-up, and on a card until its Instagram player loads |
 | `index.html` | Page copy: headline, stickers, credentials, how-it-works steps |
 | `kit.js`, `kit.css` | How it renders; builds on `../style.css` |
 
@@ -55,7 +55,11 @@ press **Copy notes.js** (or **Download notes.js**) and paste it over `docs/media
 - `katiek.im/media-kit/?for=Brand%20Name` – "Prepared for Brand Name", and the email button fills in the brand
 - `katiek.im/media-kit/?for=Brand%20Name&pick=<id>,<id>` – those reels first, marked "Picked for You", e.g. `&pick=cafe-kazka,korean-food-la`
 
-**Save as PDF** prints every reel's stats and notes, since the pop-ups don't print.
+**Instagram players:** every card in Featured Reels and Partner Work plays its reel
+through Instagram's embed (from each reel's `url`). Players load as you scroll near
+them. If Instagram is blocked, a card keeps its cover, which links to the reel.
+
+**Save as PDF** prints every reel's stats and notes, since the players and pop-ups don't print.
 
 To preview locally: `cd docs && python3 -m http.server`, then open
 `http://localhost:8000/media-kit/`.
