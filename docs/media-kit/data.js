@@ -48,9 +48,9 @@ window.MEDIA_KIT = {
 
   // ---------- Audience: follower counts from Insights ----------
   // total is the followers Instagram has location, age and gender for
-  // (886 followers in all). Cities only list places with 3+ followers.
+  // (followers is the full count). Cities only list places with 3+ followers.
   audience: {
-    followers: 886,
+    followers: 889, // Windsor, Dec 21, 2026 at 18:57 UTC
     total: 876,
     bayArea: 235, // San Francisco, San Jose, Santa Clara, Mountain View, Sunnyvale,
     // Fremont, Oakland, Berkeley, Milpitas, Redwood City, South San Francisco,
