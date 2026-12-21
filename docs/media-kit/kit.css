@@ -228,6 +228,8 @@
 /* before the player loads, or if Instagram is blocked: the cover links to the reel */
 .ig-fallback { display: block; text-decoration: none; }
 .ig-watch { display: block; margin-top: 8px; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; text-decoration: underline; }
+.ig-watch.no-link { text-decoration: none; color: var(--soft); }
+.no-player .ph-play { display: none; } /* nothing to play until the reel has a link */
 .frame {
   position: relative;
   display: block;
