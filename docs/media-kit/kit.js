@@ -111,7 +111,7 @@
   $("[data-email-line]").textContent = `${K.email} · @${K.instagram}`;
   $$("[data-as-of]").forEach((n) => (n.textContent = asOfText));
 
-  // ---------- At a Glance ----------
+  // ---------- The Short Version: headline numbers ----------
   const Y = K.year || {};
   $("[data-period]").textContent = [`${Y.label} Reels`, asOfText].filter(Boolean).join(" · ");
   $("[data-method]").textContent =
@@ -257,6 +257,7 @@
   }
   const inPartnerWork = (r) => partnerWork.includes(r);
   const colorOf = (r) => (inPartnerWork(r) ? partnerWork.indexOf(r) + 2 : reels.indexOf(r)); // partner work starts on mint
+  const seriesViews = (r) => r.series.reduce((s, ep) => s + ep.views, 0);
   const where = (r) => [r.place !== r.title && r.place !== r.partner && r.place, r.area].filter(Boolean);
 
   function renderGrid() {
@@ -327,7 +328,7 @@
 
   function seriesList(r) {
     if (!r.series?.length) return null;
-    const total = r.series.reduce((s, ep) => s + ep.views, 0);
+    const total = seriesViews(r);
     return el(
       "div",
       { class: "series" },
@@ -531,6 +532,67 @@
       );
     }
   }
+
+  // ---------- The Short Version: best reels, audience, collabs in one screen ----------
+  const VS_LABEL = { shares: "shares", saves: "saves", avgWatch: "watch time", engagement: "engagement" };
+  // a reel in one line: its views and its biggest multiple, e.g. "147K views · shares at 28x my usual"
+  function headline(r) {
+    const best = Object.entries(r.vs || {})
+      .filter(([k]) => k in VS_LABEL)
+      .sort((a, b) => b[1] - a[1])[0];
+    const views = r.series ? `${short(seriesViews(r))} views across ${r.series.length} reels` : `${short(r.stats.views)} views`;
+    return [views, best && `${VS_LABEL[best[0]]} at ${best[1]}x my usual`].filter(Boolean).join(" · ");
+  }
+  const item = (name, text, href, external) => {
+    const kids = [el("b", { text: name }), el("span", { text })];
+    if (!href) return el("li", {}, ...kids);
+    return el("li", {}, el("a", { href, ...(external ? { target: "_blank", rel: "noopener" } : {}) }, ...kids));
+  };
+  const topCountry = (aud.countries || [])[0];
+  const inCountry = (name) => `in ${/^United /.test(name) ? "the " : ""}${name}`;
+  const columns = [
+    {
+      title: "Best Reels",
+      items: [...reels].sort(sorters.featured).map((r) => item(r.title, [headline(r), r.partner && r.deal].filter(Boolean).join(" · "), `#reel-${r.id}`)),
+      more: ["#reels", "Every Reel, With Stats ↓"],
+    },
+    {
+      title: "Audience",
+      items: [
+        aud.followers && item(full(aud.followers), "followers"),
+        aud.bayArea && item(`At least ${pct(share(aud.bayArea), 0)}`, "in Bay Area cities"),
+        topAge && item(pct(share(topAge[1]), 0), `aged ${topAge[0]}`),
+        topCountry && item(pct(share(topCountry[1]), 0), inCountry(topCountry[0])),
+      ].filter(Boolean),
+      more: ["#audience", "Full Breakdown ↓"],
+    },
+    {
+      title: "Collabs",
+      items: [
+        ...collabs.map((r) => item(r.partner, [r.deal, r.via && `via ${r.via}`, r.code && `code ${r.code}`].filter(Boolean).join(" · "), `#reel-${r.id}`)),
+        snack && item(`${snack.label || "Snackpass Media Kit"}\u00a0↗`, "More collabs through the Snackpass app", snack.url, true),
+      ].filter(Boolean),
+      more: ["#partners", "Partner Work ↓"],
+    },
+  ].filter((c) => c.items.length);
+  $("[data-brief]").append(
+    ...columns.map((c) =>
+      el(
+        "div",
+        { class: "brief-col" },
+        el("p", { class: "mono", text: c.title }),
+        el("ul", {}, c.items),
+        $(c.more[0]) ? el("a", { class: "more", href: c.more[0], text: c.more[1] }) : null
+      )
+    )
+  );
+  $("[data-brief-contact]").append(
+    el("span", { class: "mono", text: "Work With Me" }),
+    " ",
+    el("a", { href: mailto, text: K.email }),
+    " · ",
+    el("a", { href: `https://www.instagram.com/${K.instagram}/`, target: "_blank", rel: "noopener", text: `@${K.instagram}` })
+  );
 
   // ---------- Work Together ----------
   $("[data-rates-note]").textContent = K.showRates ? "Starting Rates · USD" : "Rates on Request";

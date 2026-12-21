@@ -31,6 +31,12 @@ rounds every number down for display (324,747 shows as 324K), and engagement is
 with the median reel in `baseline`; recompute them if that window changes. Rates
 stay hidden ("Rates on Request") until `showRates: true`.
 
+**The Short Version:** the one-screen summary at the top, for people who won't
+scroll to the reels: the 2026 totals, each featured reel's views and its biggest
+multiple, the audience, the collabs and how to reach you. It's built from
+`data.js`, so it changes with the numbers. Printed or saved as a PDF, it's page 1
+on its own.
+
 **Rules from the handoff:** no em dashes in page copy; feature only the six
 chosen reels (backups are swaps, not shown); a trial reel gets its link only once
 it's on the main feed (use the new link if it changed); add a brand to

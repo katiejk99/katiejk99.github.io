@@ -9,7 +9,7 @@ have no covers yet, so each card shows its view count on a colored card.
 | File | What it shows |
 |---|---|
 | `1-desktop-full.png` | The whole page, desktop (1280 wide, 1x) |
-| `2-desktop-top.png` | Overview and At a Glance (2026 reel totals) |
+| `2-desktop-top.png` | The top of the page and The Short Version: 2026 totals, best reels, audience and collabs on one screen |
 | `3-desktop-reels-grid.png` | Featured reels: sort, cards with the first highlighted note |
 | `4-desktop-reel-stats.png` | One reel's pop-up: 8 stats against my median reel, the note |
 | `5-brand-link-top.png` | `?for=Your Brand`: the "Prepared for" stamp |
@@ -18,7 +18,7 @@ have no covers yet, so each card shows its view count on a colored card.
 | `8-edit-mode-bar.png` | `?edit`: the bar that exports `notes.js` |
 | `9-phone-full.png` | The whole page on a phone (390 wide, 1x) |
 | `10-phone-reel-stats.png`, `11-phone-reel-notes.png` | The Apple Park series pop-up on a phone: stats, note, the six episodes |
-| `12-save-as-pdf-pages.png` | The Letter pages "Save as PDF" produces |
+| `12-save-as-pdf-pages.png` | The Letter pages "Save as PDF" produces. Page 1 is The Short Version on its own |
 
 ## What media kit platforms offer, and what this page takes from them
 

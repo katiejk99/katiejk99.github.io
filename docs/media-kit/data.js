@@ -22,7 +22,7 @@ window.MEDIA_KIT = {
   email: "hungy.ktkim@gmail.com", // content-creation inbox
   instagram: "hungy_kt",
 
-  // ---------- At a Glance: every reel posted in 2026 ----------
+  // ---------- The Short Version: every reel posted in 2026 ----------
   year: {
     label: "2026",
     reels: 305,
