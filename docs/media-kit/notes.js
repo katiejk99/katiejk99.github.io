@@ -4,12 +4,14 @@
 //   a blank line (\n\n) starts a new paragraph
 // Easiest way to write them: open katiek.im/media-kit/?edit, write in each
 // reel's pop-up, then press "Copy notes.js" and paste it over this file.
-// SAMPLE NOTES: placeholders until the real reels are in.
+// Numbers here are rounded down, the same as the page (324,747 is 324K).
 window.MEDIA_KIT_NOTES = {
-  "ramen-night": "I almost didn't post this one: 32 seconds of a broth pour and a line on a cold night. It ==kept climbing for two weeks==.\n\n==Three out of four views came from people who don't follow me== yet. This is the format I'd pitch to a restaurant that wants new faces, not regulars.",
-  "morning-buns": "The brief was simple: get people in on a weekend morning. I filmed the 7am bake, the first tray out and the line at opening.\n\n==1,480 saves== is the number I care about here. People save bakery reels like a to-do list.",
-  "taco-crawl": "Five stops, ranked at the end. Ranking reels get ==the most comments of anything I post==, because everyone has a favorite and wants to argue for it.",
-  "matcha-ranking": "Six lattes, one honest ranking. The partner's latte came second and I said so. ==Honest rankings are why people trust my picks==, and the code still got used.",
-  "dim-sum": "A slower, cozier reel: one table, one family-style order. ==Strong watch time for its length==, and the comments were full of people asking what to order.",
-  "kbbq": "My newest reel, still collecting views. It's here to show ==a typical week==, not just the hits."
+  "dim-sum-symphony": "==324K views and 7.9K shares for a symphony with a movement named after dim sum.==",
+  "in-n-out": "==147K views and 6.5K shares.== People don't just watch, they send it to friends.",
+  "korean-aunties": "==343 saves on a gukbap rec.== Saves at 8x my usual rate.",
+  "state-bird": "A group dinner at State Bird Provisions. ==Shares at 8x my usual rate==, and viewers stayed 60% longer than usual.",
+  "apple-park": "==Ran to Apple Park five times for a $40 water bottle.== 122K views across the series, and viewers watched 2 to 3x longer than usual.",
+  "cafe-kazka": "==A Peninsula café rec that strangers sent 500+ times in its first day.==",
+  "oval-studio": "Salt bread from Oval Studio, a home bakery, filmed with my parents and my dog Mandu. The caption sends people to pre-order. ==5.5% engagement, 1.8x my usual.==",
+  "hanpoom-pan": "Hanpoom's Eisenberg pan, with the discount code PAN12 in the caption. ==5.8K views, 2x my median reel.=="
 };

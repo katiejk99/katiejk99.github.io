@@ -8,6 +8,8 @@
 //                                       email button names the brand
 //   /media-kit/?for=Brand&pick=id1,id2  those reels first, marked "Picked for You"
 //   /media-kit/?edit                    write your notes in the browser
+//
+// Every number is rounded down for display (324,747 shows as 324K).
 // =============================================================
 (() => {
   const K = window.MEDIA_KIT;
@@ -18,11 +20,13 @@
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
   const params = new URLSearchParams(location.search);
   const brand = (params.get("for") || "").trim().slice(0, 60);
-  const picks = (params.get("pick") || "").split(",").map((s) => s.trim()).filter(Boolean);
-  const editing = params.has("edit");
-  const A = K.account;
   const reels = K.reels || [];
-  const byId = Object.fromEntries(reels.map((r) => [r.id, r]));
+  const partnerWork = K.partnerWork || [];
+  const all = [...reels, ...partnerWork];
+  const byId = Object.fromEntries(all.map((r) => [r.id, r]));
+  const picks = (params.get("pick") || "").split(",").map((s) => s.trim()).filter((id) => reels.some((r) => r.id === id));
+  const editing = params.has("edit");
+  const B = K.baseline || {};
 
   // ---------- small helpers ----------
   // el("p", { class: "x", text: "hi" }, child, child): text is always set as
@@ -39,17 +43,28 @@
     for (const kid of kids.flat()) if (kid != null && kid !== false) n.append(kid);
     return n;
   }
-  const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
-  const num = (n) => (n >= 10000 ? compact.format(n) : Math.round(n).toLocaleString("en-US"));
-  const pct = (n) => `${+n.toFixed(1)}%`;
-  const day = (iso) =>
-    new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-  const clock = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+  // numbers only ever round down; the tiny nudge keeps 0.29 × 100 from becoming 28
+  const floorTo = (n, d = 0) => Math.floor(n * 10 ** d + 1e-9) / 10 ** d;
+  const full = (n) => Math.floor(n).toLocaleString("en-US");
+  function short(n) {
+    if (n >= 1e6) return floorTo(n / 1e6, 2) + "M";
+    if (n >= 1e5) return floorTo(n / 1e3) + "K";
+    if (n >= 1e3) return floorTo(n / 1e3, 1) + "K";
+    return full(n);
+  }
+  const pct = (n, d = 1) => floorTo(n, d).toFixed(d) + "%";
+  const secs = (n) => floorTo(n, 1).toFixed(1) + "s";
+  // dates show in Pacific time, the way the Bay Area sees them on Instagram
+  const when = (iso, opts) =>
+    new Date(iso.includes("T") ? iso : iso + "T12:00:00Z").toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", ...opts });
+  const day = (iso) => when(iso, { month: "short", day: "numeric", year: "numeric" });
+  const month = (iso) => when(iso, { month: "short", year: "numeric" });
   const interactions = (s) => s.likes + s.comments + s.saves + s.shares;
-  const er = (r) => (interactions(r.stats) / r.stats.reach) * 100;
-  const plural = (w) => (/[^aeiou]y$/i.test(w) ? w.slice(0, -1) + "ies" : w + "s");
+  const er = (r) => (interactions(r.stats) / r.stats.views) * 100; // engagement per view
   const COLORS = ["var(--peach)", "var(--yellow)", "var(--mint)", "var(--sky)"];
   const TILTS = [-1.2, 0.9, -0.6, 1.1, -0.9, 0.7];
+  const asOf = K.asOf ? month(K.asOf) : "";
+  const asOfText = asOf ? `As of ${asOf}` : "";
 
   // ---------- notes: ==highlight==, **bold**, blank line = new paragraph ----------
   const DRAFT_KEY = "hungy-kt-media-kit-note-drafts";
@@ -82,8 +97,7 @@
 
   // ---------- header, banner, personal links ----------
   if (K.sample) $(".sample-banner").hidden = false;
-  const updated = K.updated ? `Updated ${day(K.updated)}` : "";
-  $("[data-updated]").textContent = ["Media Kit", updated].filter(Boolean).join(" · ");
+  $("[data-updated]").textContent = ["Media Kit", asOf && `Stats as of ${asOf}`].filter(Boolean).join(" · ");
   if (brand) {
     $(".prepared").hidden = false;
     $("[data-brand]").textContent = brand;
@@ -95,42 +109,35 @@
   $$("[data-mailto]").forEach((a) => (a.href = mailto));
   $("[data-dm]").href = `https://ig.me/m/${K.instagram}`;
   $("[data-email-line]").textContent = `${K.email} · @${K.instagram}`;
+  $$("[data-as-of]").forEach((n) => (n.textContent = asOfText));
 
   // ---------- At a Glance ----------
-  const period = K.period || "";
-  const source = ["Instagram Insights", period, updated].filter(Boolean).join(" · ");
-  $("[data-period]").textContent = source;
-  const method =
-    "Engagement rate = (likes + comments + saves + shares) ÷ accounts reached. " +
-    "Typical views is the median per reel, so one viral reel doesn't inflate it.";
-  $("[data-method]").textContent = method;
-  $("[data-footer-method]").textContent = `Stats from ${source}.`;
+  const Y = K.year || {};
+  $("[data-period]").textContent = [`${Y.label} Reels`, asOfText].filter(Boolean).join(" · ");
+  $("[data-method]").textContent =
+    `Totals cover every reel I posted in ${Y.label}. ` +
+    "Engagement = (likes + comments + shares + saves) ÷ views. " +
+    `A multiple like "8x usual" compares a reel with my median reel from ${B.window}: ` +
+    `${short(B.views)} views, ${B.sharesPer1k} shares and ${B.savesPer1k} saves per 1,000 views, ` +
+    `${secs(B.avgWatch)} average watch, ${pct(B.skip, 0)} skip rate (swiped away in the first 3 seconds) ` +
+    `and ${pct(B.engagement)} engagement. Shares and saves are compared per 1,000 views.`;
+  $("[data-footer-method]").textContent = `Stats from Instagram Insights${asOf ? `, as of ${asOf}` : ""}.`;
 
   const tiles = [
-    {
-      label: "Followers",
-      value: num(A.followers),
-      delta: A.followerGrowth ? `+${num(A.followerGrowth)} in ${period.replace(/^last\s+/i, "") || "this period"}` : "",
-    },
-    { label: "Typical Reel Views", value: num(A.medianViews), sub: "Median views per reel" },
-    { label: "Engagement Rate", value: pct(A.engagementRate), sub: "Of accounts reached" },
-    { label: "Saves per Reel", value: num(A.avgSaves), sub: "Average; people save places to visit" },
-    { label: "Shares per Reel", value: num(A.avgShares), sub: "Average; sent to the friend they'll go with" },
-    { label: "Followers in the Bay Area", value: pct(A.bayArea), sub: "Local enough to actually visit" },
+    { label: "Reel Views", value: short(Y.views), sub: `Across ${full(Y.reels)} reels posted in ${Y.label}` },
+    { label: "Shares", value: short(Y.shares), sub: "Times a reel was sent to someone" },
+    { label: "Saves", value: short(Y.saves), sub: "Times a reel was saved for later" },
+    { label: "Likes", value: short(Y.likes), sub: `On ${Y.label} reels` },
+    { label: "Reels Over 10K Views", value: full(Y.over10k), sub: `${full(Y.over50k)} over 50K, ${full(Y.over100k)} over 100K` },
+    { label: "Median Reel", value: short(B.views), sub: `Views per reel, ${B.window}` },
   ];
-  $("[data-tiles]").append(
-    ...tiles.map((t) =>
-      el(
-        "div",
-        { class: "tile" },
-        el("span", { class: "mono", text: t.label }),
-        el("b", { class: "value", text: t.value }),
-        t.delta ? el("span", { class: "delta up", text: `↑ ${t.delta}` }) : el("span", { class: "hint", text: t.sub })
-      )
-    )
-  );
+  const tile = (t) =>
+    el("div", { class: "tile" }, el("span", { class: "mono", text: t.label }), el("b", { class: "value", text: t.value }), el("span", { class: "hint", text: t.sub }));
+  $("[data-tiles]").append(...tiles.map(tile));
 
-  // ---------- Audience charts ----------
+  // ---------- Audience ----------
+  const aud = K.audience || {};
+  const share = (v) => (v / (aud.total || 1)) * 100;
   // ranked bars: one hue, square at the baseline, rounded at the data end,
   // the figure at the end of every row
   function bars(rows, unit) {
@@ -141,10 +148,10 @@
       rows.map(([name, v]) =>
         el(
           "div",
-          { class: "bar-row", "data-tip-value": pct(v), "data-tip-label": `${name} · ${unit}` },
+          { class: "bar-row", "data-tip-value": pct(share(v)), "data-tip-label": `${name} · ${unit}` },
           el("span", { class: "name", text: name }),
           el("span", { class: "bar" }, el("span", { class: "fill", style: `width: ${(v / max) * 100}%` })),
-          el("span", { class: "fig", text: pct(v) })
+          el("span", { class: "fig", text: pct(share(v)) })
         )
       )
     );
@@ -155,12 +162,12 @@
     const total = parts.reduce((s, p) => s + p[1], 0) || 1;
     const seg = el(
       "div",
-      { class: "seg", role: "img", "aria-label": `${label}: ${parts.map(([n, v]) => `${n} ${pct(v)}`).join(", ")}` },
+      { class: "seg", role: "img", "aria-label": `${label}: ${parts.map(([n, v]) => `${n} ${pct(share(v))}`).join(", ")}` },
       parts.map(([name, v], i) =>
         el(
           "span",
-          { style: `flex: ${v} 1 0; background: var(--s${i + 1})`, "data-tip-value": pct(v), "data-tip-label": `${name} · ${unit}` },
-          (v / total) * 100 >= 12 ? pct(v) : ""
+          { style: `flex: ${v} 1 0; background: var(--s${i + 1})`, "data-tip-value": pct(share(v)), "data-tip-label": `${name} · ${unit}` },
+          (v / total) * 100 >= 12 ? pct(share(v)) : ""
         )
       )
     );
@@ -171,7 +178,6 @@
     );
     return [seg, legend];
   }
-  const aud = K.audience || {};
   const chart = (key, node) => {
     const fig = $(`[data-chart="${key}"]`);
     if (!node) fig.remove();
@@ -182,12 +188,19 @@
   chart("gender", aud.gender?.length && split(aud.gender, "Gender", "of followers"));
   chart("countries", aud.countries?.length && bars(aud.countries, "of followers"));
 
+  const topAge = [...(aud.ages || [])].sort((a, b) => b[1] - a[1])[0];
+  const audTiles = [
+    aud.followers && { label: "Followers", value: full(aud.followers), sub: `Reels reach far past them: my top reel reached ${short(Math.max(...reels.map((r) => r.stats.reach)))} accounts` },
+    aud.bayArea && { label: "In Bay Area Cities", value: pct(share(aud.bayArea), 0), sub: "At least: Instagram only lists cities with 3+ followers" },
+    topAge && { label: `Aged ${topAge[0]}`, value: pct(share(topAge[1]), 0), sub: "My largest age group" },
+  ].filter(Boolean);
+  if (audTiles.length) $("[data-aud-tiles]").append(...audTiles.map(tile));
+  else $("[data-aud-tiles]").remove();
+
   // ---------- Featured reels ----------
   const state = { filter: "all", sort: "featured" }; // picked reels lead the featured order
   const filters = [["all", "All"]];
-  if (picks.some((id) => byId[id])) filters.push(["picked", brand ? `Picked for ${brand}` : "Picked for You"]);
-  if (reels.some((r) => r.partner)) filters.push(["partner", "Partnerships"]);
-  [...new Set(reels.map((r) => r.category).filter(Boolean))].forEach((c) => filters.push(["cat:" + c, plural(c)]));
+  if (picks.length) filters.push(["picked", brand ? `Picked for ${brand}` : "Picked for You"]);
 
   const sorters = {
     featured: (a, b) => order(a) - order(b),
@@ -203,15 +216,11 @@
     return p >= 0 ? p - 1000 : reels.indexOf(r);
   }
   function visible() {
-    const f = state.filter;
-    return reels
-      .filter((r) =>
-        f === "all" ? true : f === "picked" ? picks.includes(r.id) : f === "partner" ? !!r.partner : r.category === f.slice(4)
-      )
-      .sort(sorters[state.sort]);
+    return reels.filter((r) => state.filter === "all" || picks.includes(r.id)).sort(sorters[state.sort]);
   }
 
   const chips = $("[data-filters]");
+  if (filters.length < 2) chips.hidden = true;
   chips.append(
     ...filters.map(([key, label]) =>
       el("button", {
@@ -230,33 +239,40 @@
     renderGrid();
   });
 
+  // a reel's picture: its cover, or a colored card with its view count
   function cover(r, i) {
     const frame = el("span", { class: "frame", style: `--c: ${COLORS[i % COLORS.length]}` });
-    if (r.cover) frame.append(el("img", { src: r.cover, alt: "", loading: "lazy" }));
+    if (r.cover) frame.append(el("img", { src: r.cover, alt: "", loading: "lazy" }), el("span", { class: "plays", text: `▶ ${short(r.stats.views)}` }));
     else
       frame.append(
-        el("span", { class: "ph" }, el("span", { class: "ph-title", text: r.title }), el("span", { class: "ph-play", "aria-hidden": "true" }))
+        el(
+          "span",
+          { class: "ph" },
+          el("span", { class: "ph-play", "aria-hidden": "true" }),
+          el("span", { class: "ph-num", text: short(r.stats.views) }),
+          el("span", { class: "ph-sub", text: r.series ? "Views on the Finale" : "Views" })
+        )
       );
     return frame;
   }
+  const colorOf = (r) => (r.partner ? partnerWork.indexOf(r) + 2 : reels.indexOf(r)); // partner cards start on mint
+  const where = (r) => [r.place !== r.title && r.place !== r.partner && r.place, r.area].filter(Boolean);
 
   function renderGrid() {
     $$("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === state.filter));
     const list = visible();
     const views = list.reduce((s, r) => s + r.stats.views, 0);
-    const reach = list.reduce((s, r) => s + r.stats.reach, 0);
-    const inter = list.reduce((s, r) => s + interactions(r.stats), 0);
+    const shares = list.reduce((s, r) => s + r.stats.shares, 0);
     $("[data-summary]").textContent = list.length
-      ? `${list.length} ${list.length === 1 ? "reel" : "reels"} · ${num(views)} views · ${pct((inter / reach) * 100)} engagement`
+      ? [`${list.length} ${list.length === 1 ? "reel" : "reels"}`, `${short(views)} views`, `${short(shares)} shares`, asOfText].filter(Boolean).join(" · ")
       : "No reels here yet.";
 
     $("[data-reels]").replaceChildren(
       ...list.map((r) => {
         const i = reels.indexOf(r);
-        const frame = cover(r, i);
+        const frame = cover(r, colorOf(r));
         if (picks.includes(r.id)) frame.append(el("span", { class: "badge pick", text: "Picked for You" }));
-        else if (r.partner) frame.append(el("span", { class: "badge", text: "Partnership" }));
-        frame.append(el("span", { class: "plays", text: `▶ ${num(r.stats.views)}` }));
+        else if (r.series) frame.append(el("span", { class: "badge", text: `Series · ${r.series.length} Reels` }));
         const q = pullQuote(noteOf(r.id));
         return el(
           "button",
@@ -264,15 +280,15 @@
             type: "button",
             class: "reel",
             style: `--r: ${TILTS[i % TILTS.length]}deg`,
-            "aria-label": `${r.title}, ${r.place}. ${num(r.stats.views)} views. Open stats and notes.`,
+            "aria-label": `${r.title}. ${short(r.stats.views)} views. Open stats and notes.`,
             onclick: () => openReel(r.id, "push"),
           },
           frame,
           el(
             "span",
             { class: "cap" },
-            el("b", { class: "place", text: r.place }),
-            el("span", { class: "mono", text: [r.area, r.posted && day(r.posted)].filter(Boolean).join(" · ") }),
+            el("b", { class: "name", text: r.title }),
+            el("span", { class: "mono", text: [...where(r), r.posted && month(r.posted)].filter(Boolean).join(" · ") }),
             q.text ? el("span", { class: "quote" }, q.marked ? el("mark", { text: q.text }) : q.text) : null
           )
         );
@@ -283,17 +299,51 @@
   // ---------- one reel's stats and notes ----------
   const dlg = $("dialog.sheet");
   const sheet = $("[data-sheet]");
-  let currentId = null;
   let pushed = false;
 
-  function compare(ratio, word) {
-    if (!isFinite(ratio)) return null;
-    if (ratio >= 1.05) return el("span", { class: "delta up", text: `↑ ${ratio.toFixed(1)}× ${word}` });
-    if (ratio <= 0.95) return el("span", { class: "delta down", text: `↓ ${ratio.toFixed(1)}× ${word}` });
-    return el("span", { class: "delta", text: `≈ ${word}` });
+  const up = (text) => el("span", { class: "delta up", text: `↑ ${text}` });
+  const hint = (text) => el("span", { class: "hint", text });
+  const stat = (label, value, extra) =>
+    el("div", { class: "rstat" }, el("span", { class: "mono", text: label }), el("b", { text: value }), extra || null);
+
+  function statGrid(r) {
+    const s = r.stats;
+    const v = r.vs || {};
+    const cells = [
+      stat("Views", full(s.views), v.views ? up(`${v.views}x median reel`) : hint(`Median reel ${short(B.views)}`)),
+      stat("Accounts Reached", full(s.reach)),
+      stat("Shares", full(s.shares), v.shares ? up(`${v.shares}x usual`) : null),
+      stat("Saves", full(s.saves), v.saves ? up(`${v.saves}x usual`) : null),
+      stat("Likes", full(s.likes), hint(`${full(s.comments)} ${s.comments === 1 ? "comment" : "comments"}`)),
+      stat("Engagement", pct(er(r)), v.engagement ? up(`${v.engagement}x usual`) : hint(`Usual ${pct(B.engagement)}`)),
+      s.skip != null ? stat("Skip Rate", pct(s.skip, 0), hint(`Usual ${pct(B.skip, 0)}`)) : null,
+      s.avgWatch != null ? stat("Avg Watch", secs(s.avgWatch), v.avgWatch ? up(`${v.avgWatch}x usual`) : hint(`Usual ${secs(B.avgWatch)}`)) : null,
+    ];
+    if (r.redemptions != null) cells.unshift(stat("Code Redemptions", full(r.redemptions)));
+    return el("div", { class: "rstats" }, cells);
   }
-  function stat(label, value, extra) {
-    return el("div", { class: "rstat" }, el("span", { class: "mono", text: label }), el("b", { text: value }), extra || null);
+
+  function seriesList(r) {
+    if (!r.series?.length) return null;
+    const total = r.series.reduce((s, ep) => s + ep.views, 0);
+    return el(
+      "div",
+      { class: "series" },
+      el("p", { class: "mono", text: `The Series · ${r.series.length} Reels · ${full(total)} Views` }),
+      el(
+        "ol",
+        {},
+        r.series.map((ep) =>
+          el(
+            "li",
+            {},
+            el("span", { text: when(ep.posted, { month: "short", day: "numeric" }) }),
+            el("span", { class: "ep-stats", text: `${full(ep.views)} views · ${secs(ep.avgWatch)} watch` }),
+            el("a", { href: ep.url, target: "_blank", rel: "noopener", text: "Watch ↗", "aria-label": `Watch the ${day(ep.posted)} reel, ${full(ep.views)} views, on Instagram` })
+          )
+        )
+      )
+    );
   }
 
   function noteCard(r) {
@@ -327,16 +377,19 @@
     return card;
   }
 
-  function renderSheet(r) {
-    const s = r.stats;
-    const list = visible().some((x) => x.id === r.id) ? visible() : [...reels].sort(sorters.featured);
-    const at = list.findIndex((x) => x.id === r.id);
-    const kicker = r.partner ? `Partnership with ${r.partner}` : "Organic Reel";
-    const meta = [r.place, r.area, r.posted && `Posted ${day(r.posted)}`, r.length && clock(r.length)].filter(Boolean).join(" · ");
-    const erDiff = er(r) - A.engagementRate;
-    const watched = r.length ? Math.round((s.avgWatch / r.length) * 100) : null;
+  const kindOf = (r) =>
+    r.partner ? ["Partner Work", r.partner, r.deal] : r.series ? [`Series · ${r.series.length} Reels`] : ["Reel"];
+  // prev / next walk through the reel's own group: the grid as shown, or the partner work
+  const groupOf = (r) =>
+    r.partner ? partnerWork : visible().some((x) => x.id === r.id) ? visible() : [...reels].sort(sorters.featured);
 
-    const media = el("div", { class: "sheet-media" }, cover(r, reels.indexOf(r)));
+  function renderSheet(r) {
+    const list = groupOf(r);
+    const at = list.findIndex((x) => x.id === r.id);
+    const posted = r.posted && `${r.series ? "Finale posted" : "Posted"} ${day(r.posted)}`;
+    const meta = [...where(r), posted, r.code && `Code ${r.code}`].filter(Boolean).join(" · ");
+
+    const media = el("div", { class: "sheet-media" }, cover(r, colorOf(r)));
     if (r.url) media.append(el("a", { class: "btn", href: r.url, target: "_blank", rel: "noopener", text: "Watch on Instagram ↗" }));
     else media.append(el("p", { class: "mono no-link", text: "Instagram Link Coming Soon" }));
 
@@ -344,41 +397,13 @@
     const info = el(
       "div",
       { class: "sheet-info" },
-      el("p", { class: "mono kicker", text: [kicker, r.category].filter(Boolean).join(" · ") }),
+      el("p", { class: "mono kicker", text: kindOf(r).filter(Boolean).join(" · ") }),
       el("h3", { class: "sheet-title", id: "sheet-title", text: r.title }),
       el("p", { class: "meta", text: meta }),
-      el(
-        "div",
-        { class: "rstats" },
-        stat("Views", num(s.views), compare(s.views / A.medianViews, "typical")),
-        stat("Accounts Reached", num(s.reach)),
-        stat("Likes", num(s.likes)),
-        stat("Comments", num(s.comments)),
-        stat("Saves", num(s.saves), compare(s.saves / A.avgSaves, "avg")),
-        stat("Shares", num(s.shares), compare(s.shares / A.avgShares, "avg")),
-        stat("Avg Watch Time", `${+s.avgWatch.toFixed(1)}s`, watched != null ? el("span", { class: "hint", text: `${watched}% of the reel` }) : null),
-        stat(
-          "Engagement Rate",
-          pct(er(r)),
-          el("span", { class: `delta ${erDiff >= 0.1 ? "up" : erDiff <= -0.1 ? "down" : ""}`, text: `${erDiff >= 0 ? "↑ +" : "↓ −"}${Math.abs(erDiff).toFixed(1)} pts vs account` })
-        )
-      ),
-      s.nonFollowers != null
-        ? el(
-            "figure",
-            { class: "who" },
-            el("figcaption", { class: "mono", text: "Who Saw It · Accounts Reached" }),
-            split(
-              [
-                ["Don't follow me yet", s.nonFollowers],
-                ["Followers", 100 - s.nonFollowers],
-              ],
-              "Who saw it",
-              "of accounts reached"
-            )
-          )
-        : null,
+      el("p", { class: "mono stats-note", text: r.statsNote || `Stats as of ${asOf}` }),
+      statGrid(r),
       noteCard(r),
+      seriesList(r),
       results.length
         ? el(
             "div",
@@ -411,7 +436,6 @@
   function openReel(id, mode) {
     const r = byId[id];
     if (!r) return;
-    currentId = id;
     renderSheet(r);
     const url = location.pathname + location.search + "#reel-" + id;
     if (mode === "push") {
@@ -425,7 +449,6 @@
   const reelFromHash = () => (location.hash.startsWith("#reel-") ? decodeURIComponent(location.hash.slice(6)) : null);
 
   dlg.addEventListener("close", () => {
-    currentId = null;
     if (!reelFromHash()) return;
     if (pushed) {
       pushed = false;
@@ -450,7 +473,7 @@
       dlg.close();
     }
   });
-  // links like href="#reel-morning-buns" (the Partners list) open the pop-up
+  // links like href="#reel-oval-studio" (the Partner Work cards) open the pop-up
   document.addEventListener("click", (e) => {
     const a = e.target.closest('a[href^="#reel-"]');
     if (!a) return;
@@ -458,31 +481,40 @@
     openReel(decodeURIComponent(a.getAttribute("href").slice(6)), "push");
   });
 
-  // ---------- Partners ----------
-  const partnerNames = [...new Set(reels.map((r) => r.partner).filter(Boolean))];
-  const others = (K.otherPartners || []).filter((n) => !partnerNames.includes(n));
-  if (!partnerNames.length && !others.length) {
+  // ---------- Partner Work ----------
+  function leadLine(r) {
+    const v = r.vs || {};
+    if (r.redemptions != null) return `${full(r.redemptions)} code redemptions`;
+    if (r.lead === "engagement") return `${pct(er(r))} engagement` + (v.engagement ? ` · ${v.engagement}x my usual` : "");
+    return `${short(r.stats.views)} views` + (v.views ? ` · ${v.views}x my median reel` : "");
+  }
+  const also = K.alsoWorkedWith || [];
+  if (!partnerWork.length && !also.length) {
     $("#partners").remove();
     $('.tabs a[href="#partners"]').remove();
   } else {
     $("[data-partners]").append(
-      ...partnerNames.map((name, i) => {
-        const r = reels.find((x) => x.partner === name);
-        return el(
-          "a",
-          { class: "partner", href: `#reel-${r.id}`, style: `--c: ${COLORS[i % COLORS.length]}; --r: ${TILTS[i % TILTS.length]}deg` },
-          el("b", { text: name }),
-          el("span", { class: "mono", text: `${r.category || "Reel"} · ${num(r.stats.views)} views →` })
-        );
-      }),
-      ...others.map((name, i) =>
+      ...partnerWork.map((r, i) =>
         el(
-          "span",
-          { class: "partner", style: `--c: var(--paper); --r: ${TILTS[(i + partnerNames.length) % TILTS.length]}deg` },
-          el("b", { text: name })
+          "a",
+          {
+            class: "partner",
+            href: `#reel-${r.id}`,
+            style: `--c: ${COLORS[colorOf(r) % COLORS.length]}; --r: ${TILTS[i % TILTS.length]}deg`,
+            "aria-label": `${r.partner}, ${r.deal}. ${leadLine(r)}. Open stats and notes.`,
+          },
+          el("span", { class: "mono", text: r.deal }),
+          el("b", { text: r.partner }),
+          el("span", { class: "lead", text: leadLine(r) }),
+          el("span", { class: "mono", text: [r.code && `Code ${r.code}`, r.posted && month(r.posted), "See the Reel →"].filter(Boolean).join(" · ") })
         )
       )
     );
+    if (also.length) {
+      const line = $("[data-also]");
+      line.hidden = false;
+      line.append(el("span", { class: "mono", text: "Also Worked With" }), " ", also.join(" · "));
+    }
   }
 
   // ---------- Work Together ----------
@@ -506,27 +538,43 @@
   $("[data-addons]").append(...(K.addOns || []).map(([name, what]) => el("li", {}, el("b", { text: name }), ` · ${what}`)));
 
   // ---------- print: every reel's stats and notes, since pop-ups don't print ----------
+  function printReel(r) {
+    const s = r.stats;
+    const v = r.vs || {};
+    const note = el("div", { class: "note-body" });
+    note.innerHTML = noteHTML(noteOf(r.id));
+    const multiples = [
+      v.views && `${v.views}x views`,
+      v.shares && `${v.shares}x shares`,
+      v.saves && `${v.saves}x saves`,
+      v.avgWatch && `${v.avgWatch}x watch time`,
+      v.engagement && `${v.engagement}x engagement`,
+    ].filter(Boolean);
+    const series = r.series && r.series.reduce((sum, ep) => sum + ep.views, 0);
+    return el(
+      "article",
+      { class: "print-reel" },
+      el("b", { text: r.title }),
+      el("p", { class: "mono", text: [...kindOf(r), ...where(r), r.posted && day(r.posted), r.code && `Code ${r.code}`, r.url].filter(Boolean).join(" · ") }),
+      el("p", {
+        text:
+          `${r.statsNote || `Stats as of ${asOf}`}: ${full(s.views)} views · ${full(s.reach)} reached · ${full(s.shares)} shares · ` +
+          `${full(s.saves)} saves · ${full(s.likes)} likes · ${full(s.comments)} comments · ${pct(er(r))} engagement` +
+          (s.avgWatch != null ? ` · ${secs(s.avgWatch)} avg watch` : "") +
+          (s.skip != null ? ` · ${pct(s.skip, 0)} skip rate` : "") +
+          (r.redemptions != null ? ` · ${full(r.redemptions)} code redemptions` : ""),
+      }),
+      multiples.length ? el("p", { class: "res", text: `Vs my median reel: ${multiples.join(", ")}` }) : null,
+      series ? el("p", { class: "res", text: `Whole series: ${r.series.length} reels, ${full(series)} views` }) : null,
+      note,
+      ...(r.results || []).map((x) => el("p", { class: "res", text: `${x.source === "partner" ? "Partner reported" : "Observed"}: ${x.text}` }))
+    );
+  }
   $("[data-print-reels]").append(
     el("h3", { text: "Featured Reels in Detail" }),
-    ...[...reels].sort(sorters.featured).map((r) => {
-      const s = r.stats;
-      const note = el("div", { class: "note-body" });
-      note.innerHTML = noteHTML(noteOf(r.id));
-      return el(
-        "article",
-        { class: "print-reel" },
-        el("b", { text: `${r.title} · ${r.place}` }),
-        el("p", { class: "mono", text: [r.partner ? `Partnership with ${r.partner}` : "Organic", r.area, r.posted && day(r.posted), r.url].filter(Boolean).join(" · ") }),
-        el(
-          "p",
-          {
-            text: `${num(s.views)} views · ${num(s.reach)} reached · ${num(s.likes)} likes · ${num(s.comments)} comments · ${num(s.saves)} saves · ${num(s.shares)} shares · ${pct(er(r))} engagement · ${s.nonFollowers ?? "–"}% non-followers`,
-          }
-        ),
-        note,
-        ...(r.results || []).map((x) => el("p", { class: "res", text: `${x.source === "partner" ? "Partner reported" : "Observed"}: ${x.text}` }))
-      );
-    })
+    ...[...reels].sort(sorters.featured).map(printReel),
+    partnerWork.length ? el("h3", { text: "Partner Work in Detail" }) : null,
+    ...partnerWork.map(printReel)
   );
   $("[data-print]").addEventListener("click", () => window.print());
 
@@ -664,9 +712,9 @@
   }
 
   function notesFile() {
-    const all = { ...BASE_NOTES, ...drafts };
-    const ids = reels.map((r) => r.id);
-    const keys = [...ids, ...Object.keys(all).filter((k) => !ids.includes(k))].filter((k) => all[k]);
+    const notes = { ...BASE_NOTES, ...drafts };
+    const ids = all.map((r) => r.id);
+    const keys = [...ids, ...Object.keys(notes).filter((k) => !ids.includes(k))].filter((k) => notes[k]);
     return (
       "// Your notes on each featured reel, keyed by the reel's id in data.js.\n" +
       "//   ==text==   draws a highlighter over text (the first one also shows on the reel's card)\n" +
@@ -674,8 +722,9 @@
       "//   a blank line (\\n\\n) starts a new paragraph\n" +
       "// Easiest way to write them: open katiek.im/media-kit/?edit, write in each\n" +
       '// reel\'s pop-up, then press "Copy notes.js" and paste it over this file.\n' +
+      "// Numbers here are rounded down, the same as the page (324,747 is 324K).\n" +
       "window.MEDIA_KIT_NOTES = {\n" +
-      keys.map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(all[k])}`).join(",\n") +
+      keys.map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(notes[k])}`).join(",\n") +
       "\n};\n"
     );
   }

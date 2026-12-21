@@ -1,5 +1,5 @@
 /* ===========================================================
-   @hungy_kt media kit — builds on ../style.css (the notebook)
+   @hungy_kt media kit: builds on ../style.css (the notebook)
    =========================================================== */
 
 .kit {
@@ -8,6 +8,7 @@
      and beside them stays ink */
   --s1: #e0a92a;
   --s2: #5aa7d6;
+  --s3: #cfc6b6; /* a neutral for "Not Specified", which isn't a category */
   --bar: #5aa7d6;
   --rule: color-mix(in srgb, var(--ink) 18%, var(--paper));
   --shadow: rgba(37, 34, 30, .16);
@@ -202,18 +203,19 @@
   border: 1.5px solid var(--ink);
 }
 .frame img { width: 100%; height: 100%; object-fit: cover; }
-/* no cover yet: a colored card with the title */
+/* no cover yet: a colored card with the view count */
 .ph {
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 12px 12px 38px;
+  padding: 12px 12px 14px;
   background-image: radial-gradient(color-mix(in srgb, var(--ink) 16%, transparent) 1.2px, transparent 1.5px);
   background-size: 18px 18px;
 }
-.ph-title { font-family: var(--title); font-weight: 700; font-size: 30px; line-height: .95; }
+.ph-num { font-weight: 500; font-size: 44px; line-height: 1; }
+.ph-sub { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
 .ph-play {
   position: absolute;
   left: 50%;
@@ -259,7 +261,7 @@
 }
 .badge.pick { background: var(--mint); }
 .cap { display: block; padding: 10px 4px 0; }
-.cap .place { display: block; font-family: var(--title); font-weight: 700; font-size: 28px; line-height: 1; }
+.cap .name { display: block; font-family: var(--title); font-weight: 700; font-size: 28px; line-height: 1; }
 .cap .mono { display: block; margin: 4px 0 6px; font-size: 11.5px; }
 .quote { display: block; font-size: 15px; line-height: 1.45; }
 
@@ -319,8 +321,20 @@ dialog.sheet::backdrop { background: rgba(37, 34, 30, .5); }
 .rstat b { font-size: 27px; font-weight: 500; line-height: 1.1; }
 .rstat .delta { font-size: 12.5px; padding: 0 7px; }
 .rstat .hint { font-size: 13px; line-height: 1.3; color: var(--soft); }
-.who { margin: 0 0 22px; }
-.who figcaption { margin-bottom: 8px; }
+.stats-note { margin: 0 0 6px; }
+.series { margin: 0 0 22px; }
+.series ol { margin: 6px 0 0; padding: 0; list-style: none; border-top: 1.5px dashed color-mix(in srgb, var(--ink) 40%, transparent); }
+.series li {
+  display: grid;
+  grid-template-columns: 4.5em 1fr auto;
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: 6px 0;
+  font-size: 15.5px;
+  border-bottom: 1.5px dashed color-mix(in srgb, var(--ink) 40%, transparent);
+}
+.series .ep-stats { color: var(--soft); font-variant-numeric: tabular-nums; }
+.series a { color: var(--ink); font-weight: 500; }
 .note-card { margin: 0 0 20px; --c: #fff; }
 .note-card:hover { transform: rotate(var(--r)); }
 .note-card .mono { margin-bottom: 6px; }
@@ -384,6 +398,9 @@ dialog.sheet::backdrop { background: rgba(37, 34, 30, .5); }
 a.partner:hover { transform: rotate(0) translateY(-3px); }
 .partner b { font-family: var(--title); font-weight: 700; font-size: 30px; line-height: 1.05; }
 .partner .mono { color: var(--ink); opacity: .75; }
+.partner .lead { margin: 2px 0 4px; font-size: 18px; font-weight: 500; }
+.also { margin: 22px 0 0; font-size: 16px; }
+.aud-tiles { margin-bottom: 22px; }
 
 /* ---------- work together ---------- */
 .packages { grid-template-columns: repeat(3, 1fr); }
@@ -493,9 +510,9 @@ footer a { color: inherit; }
   .toolbar { align-items: flex-start; }
   .reels { gap: 22px 14px; }
   .reel { padding: 7px 7px 11px; }
-  .ph-title { font-size: 24px; }
-  .ph-play { display: none; } /* the ▶ views pill already says it's a video */
-  .cap .place { font-size: 23px; }
+  .ph-num { font-size: 32px; }
+  .ph-play { display: none; } /* small cards: the view count is enough */
+  .cap .name { font-size: 23px; }
   .quote { font-size: 14px; }
   .packages, .steps { grid-template-columns: 1fr; }
   .addons { grid-template-columns: 1fr; }
@@ -528,9 +545,10 @@ footer a { color: inherit; }
   .reel, .sticky, .partner, .polaroid, .prepared { transform: none !important; }
   .reels { grid-template-columns: repeat(6, 1fr); gap: 10px; }
   .reel { padding: 5px; }
-  .ph-title { font-size: 16px; }
+  .ph-num { font-size: 20px; }
+  .ph-sub { font-size: 8pt; }
   .ph-play, .quote { display: none; }
-  .cap .place { font-size: 17px; }
+  .cap .name { font-size: 17px; }
   .print-only { display: block; margin-top: 20px; }
   .print-only h3 { margin-bottom: 6px; }
   .print-reel { padding: 8px 0; border-top: 1px solid #aaa; }

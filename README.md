@@ -17,16 +17,24 @@ asks search engines not to index it (`noindex`), so it's reached by link.
 
 | File | What goes in it |
 |---|---|
-| `data.js` | Every number and every featured reel: account stats, audience, the reels and their stats, partners, packages and rates |
+| `data.js` | Every number: 2026 reel totals, the median-reel baseline, audience counts, the six featured reels, partner work, packages and rates |
 | `notes.js` | Your written note on each reel, keyed by reel id. `==words==` highlights them; the first highlight also shows on the reel's card |
 | `covers/` (create it) | Optional reel covers, 9:16 JPGs (about 720×1280, under 200 KB), named in each reel's `cover` |
-| `index.html` | Page copy: headline, niche stickers, credentials, how-it-works steps |
+| `index.html` | Page copy: headline, stickers, credentials, how-it-works steps |
 | `kit.js`, `kit.css` | How it renders; builds on `../style.css` |
 
-**To fill it in:** copy numbers from Instagram Insights (Professional Dashboard, last
-90 days) into `data.js`, add one entry per reel you want to feature, then set
-`sample: false`, which removes the "Sample Data" banner. Rates stay hidden
-("Rates on Request") until `showRates: true`.
+**Refreshing the numbers:** pull them from Windsor.ai (connector `instagram`,
+account hungy_kt) or Instagram Insights, paste them into `data.js` as they are, and
+change `asOf`, which dates every number on the page ("As of Dec 2026"). The page
+rounds every number down for display (324,747 shows as 324K), and engagement is
+(likes + comments + shares + saves) ÷ views. Each reel's `vs` multiples compare it
+with the median reel in `baseline`; recompute them if that window changes. Rates
+stay hidden ("Rates on Request") until `showRates: true`.
+
+**Rules from the handoff:** no em dashes in page copy; feature only the six
+chosen reels (backups are swaps, not shown); a trial reel gets its link only once
+it's on the main feed (Café Kazka's `url` is blank until then); add a brand to
+`alsoWorkedWith` only once it's confirmed OK to show.
 
 **Writing notes:** open `katiek.im/media-kit/?edit` (or the local copy), open a reel,
 type in its note, select words and press **Highlight**. Drafts stay in that browser;
@@ -35,9 +43,9 @@ press **Copy notes.js** (or **Download notes.js**) and paste it over `docs/media
 **Links to send:**
 
 - `katiek.im/media-kit/` – the whole kit
-- `katiek.im/media-kit/#reel-<id>` – opens one reel's stats and notes
+- `katiek.im/media-kit/#reel-<id>` – opens one reel's stats and notes, e.g. `#reel-apple-park`
 - `katiek.im/media-kit/?for=Brand%20Name` – "Prepared for Brand Name", and the email button fills in the brand
-- `katiek.im/media-kit/?for=Brand%20Name&pick=<id>,<id>` – those reels first, marked "Picked for You"
+- `katiek.im/media-kit/?for=Brand%20Name&pick=<id>,<id>` – those reels first, marked "Picked for You", e.g. `&pick=cafe-kazka,korean-aunties`
 
 **Save as PDF** prints every reel's stats and notes, since the pop-ups don't print.
 
