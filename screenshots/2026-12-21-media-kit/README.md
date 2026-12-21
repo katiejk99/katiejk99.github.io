@@ -13,7 +13,7 @@ have no covers yet, so each card shows its view count on a colored card.
 | `3-desktop-reels-grid.png` | Featured reels: sort, cards with the first highlighted note |
 | `4-desktop-reel-stats.png` | One reel's pop-up: 8 stats against my median reel, the note |
 | `5-brand-link-top.png` | `?for=Your Brand`: the "Prepared for" stamp |
-| `6-brand-link-picked-reels.png` | `&pick=cafe-kazka,korean-aunties`: picked reels first |
+| `6-brand-link-picked-reels.png` | `&pick=cafe-kazka,korean-food-la`: picked reels first |
 | `7-edit-mode-note.png` | `?edit`: writing a note and highlighting words in it |
 | `8-edit-mode-bar.png` | `?edit`: the bar that exports `notes.js` |
 | `9-phone-full.png` | The whole page on a phone (390 wide, 1x) |

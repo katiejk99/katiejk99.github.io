@@ -255,7 +255,8 @@
       );
     return frame;
   }
-  const colorOf = (r) => (r.partner ? partnerWork.indexOf(r) + 2 : reels.indexOf(r)); // partner cards start on mint
+  const inPartnerWork = (r) => partnerWork.includes(r);
+  const colorOf = (r) => (inPartnerWork(r) ? partnerWork.indexOf(r) + 2 : reels.indexOf(r)); // partner work starts on mint
   const where = (r) => [r.place !== r.title && r.place !== r.partner && r.place, r.area].filter(Boolean);
 
   function renderGrid() {
@@ -272,6 +273,7 @@
         const i = reels.indexOf(r);
         const frame = cover(r, colorOf(r));
         if (picks.includes(r.id)) frame.append(el("span", { class: "badge pick", text: "Picked for You" }));
+        else if (r.partner) frame.append(el("span", { class: "badge", text: r.deal || "Collab" }));
         else if (r.series) frame.append(el("span", { class: "badge", text: `Series · ${r.series.length} Reels` }));
         const q = pullQuote(noteOf(r.id));
         return el(
@@ -377,11 +379,12 @@
     return card;
   }
 
+  // "Creator Collab · Via Snackpass Creators Program", or "Organic · Side Quest · Series · 6 Reels"
   const kindOf = (r) =>
-    r.partner ? ["Partner Work", r.partner, r.deal] : r.series ? [`Series · ${r.series.length} Reels`] : ["Reel"];
+    (r.partner ? [r.deal || "Collab", r.via && `Via ${r.via}`] : ["Organic", r.tag, r.series && `Series · ${r.series.length} Reels`]).filter(Boolean);
   // prev / next walk through the reel's own group: the grid as shown, or the partner work
   const groupOf = (r) =>
-    r.partner ? partnerWork : visible().some((x) => x.id === r.id) ? visible() : [...reels].sort(sorters.featured);
+    inPartnerWork(r) ? partnerWork : visible().some((x) => x.id === r.id) ? visible() : [...reels].sort(sorters.featured);
 
   function renderSheet(r) {
     const list = groupOf(r);
@@ -397,7 +400,7 @@
     const info = el(
       "div",
       { class: "sheet-info" },
-      el("p", { class: "mono kicker", text: kindOf(r).filter(Boolean).join(" · ") }),
+      el("p", { class: "mono kicker", text: kindOf(r).join(" · ") }),
       el("h3", { class: "sheet-title", id: "sheet-title", text: r.title }),
       el("p", { class: "meta", text: meta }),
       el("p", { class: "mono stats-note", text: r.statsNote || `Stats as of ${asOf}` }),
@@ -486,24 +489,28 @@
     const v = r.vs || {};
     if (r.redemptions != null) return `${full(r.redemptions)} code redemptions`;
     if (r.lead === "engagement") return `${pct(er(r))} engagement` + (v.engagement ? ` · ${v.engagement}x my usual` : "");
+    if (r.lead === "shares") return `${short(r.stats.shares)} shares` + (v.shares ? ` · ${v.shares}x my usual rate` : "");
     return `${short(r.stats.views)} views` + (v.views ? ` · ${v.views}x my median reel` : "");
   }
+  // every collab, newest first: featured reels made with a brand, then the partner work
+  const collabs = [...reels.filter((r) => r.partner), ...partnerWork].sort(sorters.newest);
   const also = K.alsoWorkedWith || [];
-  if (!partnerWork.length && !also.length) {
+  const snack = K.snackpass?.url ? K.snackpass : null;
+  if (!collabs.length && !also.length && !snack) {
     $("#partners").remove();
     $('.tabs a[href="#partners"]').remove();
   } else {
     $("[data-partners]").append(
-      ...partnerWork.map((r, i) =>
+      ...collabs.map((r, i) =>
         el(
           "a",
           {
             class: "partner",
             href: `#reel-${r.id}`,
             style: `--c: ${COLORS[colorOf(r) % COLORS.length]}; --r: ${TILTS[i % TILTS.length]}deg`,
-            "aria-label": `${r.partner}, ${r.deal}. ${leadLine(r)}. Open stats and notes.`,
+            "aria-label": `${r.partner}, ${kindOf(r).join(", ")}. ${leadLine(r)}. Open stats and notes.`,
           },
-          el("span", { class: "mono", text: r.deal }),
+          el("span", { class: "mono", text: [r.deal, r.via].filter(Boolean).join(" · ") }),
           el("b", { text: r.partner }),
           el("span", { class: "lead", text: leadLine(r) }),
           el("span", { class: "mono", text: [r.code && `Code ${r.code}`, r.posted && month(r.posted), "See the Reel →"].filter(Boolean).join(" · ") })
@@ -514,6 +521,14 @@
       const line = $("[data-also]");
       line.hidden = false;
       line.append(el("span", { class: "mono", text: "Also Worked With" }), " ", also.join(" · "));
+    }
+    if (snack) {
+      const line = $("[data-snackpass]");
+      line.hidden = false;
+      line.append(
+        el("span", { text: snack.text || "" }),
+        el("a", { class: "btn alt", href: snack.url, target: "_blank", rel: "noopener", text: `${snack.label || "Snackpass Media Kit"} ↗` })
+      );
     }
   }
 

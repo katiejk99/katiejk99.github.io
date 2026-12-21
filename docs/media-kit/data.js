@@ -98,6 +98,9 @@ window.MEDIA_KIT = {
   //            avgWatch, engagement); leave one out to show the usual
   //            value instead
   // statsNote: replaces "Stats as of Dec 2026" above the reel's numbers
+  // tag:       an extra label for an organic reel, e.g. "Side Quest"
+  // partner:   for a collab, the brand; it then also gets a Partner Work card
+  //            (deal, via and lead work as in partnerWork below)
   // results:   optional outcomes; source "partner" = the brand told you,
   //            "observed" = you saw it yourself
   reels: [
@@ -106,7 +109,7 @@ window.MEDIA_KIT = {
       url: "https://www.instagram.com/reel/DWK3saUjChm/",
       cover: "",
       title: "Dim Sum Symphony",
-      place: "",
+      place: "Nova Vista Symphony",
       area: "",
       posted: "2026-03-22T02:27:00Z",
       stats: { views: 324747, reach: 206620, likes: 20756, comments: 51, saves: 935, shares: 7952, avgWatch: 5.925, skip: 27.0 },
@@ -119,17 +122,18 @@ window.MEDIA_KIT = {
       title: "In-N-Out for the Road",
       place: "In-N-Out",
       area: "",
+      tag: "Side Quest",
       posted: "2026-06-06T06:09:44Z",
       stats: { views: 147969, reach: 106577, likes: 8590, comments: 112, saves: 611, shares: 6580, avgWatch: 8.095, skip: 42.9 },
       vs: { shares: 28, saves: 1.9, engagement: 3.5 },
     },
     {
-      id: "korean-aunties",
+      id: "korean-food-la",
       url: "https://www.instagram.com/reel/DcuZP1rv5wZ/",
       cover: "",
-      title: "Korean Aunties",
+      title: "Korean Food in LA",
       place: "Jinsol Gukbap + Rōk Cafe",
-      area: "",
+      area: "Los Angeles",
       posted: "2026-09-01T00:44:00Z",
       stats: { views: 18402, reach: 13868, likes: 408, comments: 5, saves: 343, shares: 194, avgWatch: 8.951, skip: 40.9 },
       vs: { saves: 8.4, shares: 6.7, engagement: 1.7 },
@@ -152,6 +156,7 @@ window.MEDIA_KIT = {
       title: "Apple Park Water Bottle Quest",
       place: "Apple Park Visitor Center",
       area: "Cupertino",
+      tag: "Side Quest",
       posted: "2026-09-10T01:54:00Z",
       // these stats are the finale's; the whole series is listed below
       stats: { views: 34091, reach: 24712, likes: 1844, comments: 10, saves: 21, shares: 40, avgWatch: 19.706, skip: 23.6 },
@@ -177,6 +182,10 @@ window.MEDIA_KIT = {
       title: "Café Kazka",
       place: "Café Kazka",
       area: "Foster City",
+      partner: "Café Kazka",
+      deal: "Creator Collab",
+      via: "Snackpass Creators Program",
+      lead: "shares",
       posted: "2026-12-20T23:38:16Z",
       stats: { views: 24757, reach: 20893, likes: 305, comments: 2, saves: 381, shares: 666, avgWatch: 10.25, skip: 41.0 },
       vs: { shares: 16, saves: 6.9, avgWatch: 1.3, engagement: 1.8 },
@@ -185,17 +194,19 @@ window.MEDIA_KIT = {
   ],
 
   // ---------- Partner work: its own section, not in the reel grid ----------
-  // Same fields as a reel, plus:
+  // The section also lists the featured reels that have a partner. Same
+  // fields as a reel, plus:
   // partner:     the brand
   // deal:        what kind of collab it was
-  // lead:        the number the card leads with: "engagement" or "views"
+  // via:         the program it came through, if any
+  // lead:        the number the card leads with: "engagement", "shares" or "views"
   // code:        a discount code, if there was one
   // redemptions: code uses, once the brand shares them; replaces views on the card
   partnerWork: [
     {
       id: "oval-studio",
       partner: "Oval Studio",
-      deal: "Home Bakery Collab",
+      deal: "Creator Collab",
       lead: "engagement",
       url: "https://www.instagram.com/reel/DdEtF3kTPU7/",
       cover: "",
@@ -209,7 +220,7 @@ window.MEDIA_KIT = {
     {
       id: "hanpoom-pan",
       partner: "Hanpoom",
-      deal: "Discount Code Collab",
+      deal: "Brand Collab",
       lead: "views",
       code: "PAN12",
       redemptions: null,
@@ -227,6 +238,13 @@ window.MEDIA_KIT = {
   // Other brands, listed under Partner Work. Add a name only after you've
   // confirmed it's OK to show.
   alsoWorkedWith: [],
+
+  // A link under Partner Work to the collabs done through the Snackpass app
+  snackpass: {
+    url: "https://snackpass.co/media-kit/hungy_kt",
+    label: "My Snackpass Media Kit",
+    text: "More collabs, done through the Snackpass Creators Program.",
+  },
 
   // ---------- Work Together ----------
   showRates: false, // false shows "Rates on Request" instead of the numbers below
