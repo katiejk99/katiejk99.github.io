@@ -1,8 +1,10 @@
 # Media kit: research and renders (2026-12-21)
 
 `docs/media-kit/` with the handoff doc's six featured reels, two partner reels and
-the Instagram Insights numbers as of Dec 2026 (pulled through Windsor.ai). Reels
-have no covers yet, so each card shows its view count on a colored card.
+the Instagram Insights numbers as of Dec 2026 (pulled through Windsor.ai). Each
+card plays its reel through Instagram's embed. Instagram can't be reached from the
+browser these were rendered in, so the cards show what they show before a player
+loads: a colored cover with the view count, linking to the reel.
 
 ## Renders
 
@@ -10,7 +12,7 @@ have no covers yet, so each card shows its view count on a colored card.
 |---|---|
 | `1-desktop-full.png` | The whole page, desktop (1280 wide, 1x) |
 | `2-desktop-top.png` | The top of the page and The Short Version: 2026 totals, best reels, audience and collabs on one screen |
-| `3-desktop-reels-grid.png` | Featured reels: sort, cards with the first highlighted note |
+| `3-desktop-reels-grid.png` | Featured reels, two a row: the player (here its cover), then views, shares, saves, the first highlighted note and Stats & Notes |
 | `4-desktop-reel-stats.png` | One reel's pop-up: 8 stats against my median reel, the note |
 | `5-brand-link-top.png` | `?for=Your Brand`: the "Prepared for" stamp |
 | `6-brand-link-picked-reels.png` | `&pick=cafe-kazka,korean-food-la`: picked reels first |
@@ -18,7 +20,7 @@ have no covers yet, so each card shows its view count on a colored card.
 | `8-edit-mode-bar.png` | `?edit`: the bar that exports `notes.js` |
 | `9-phone-full.png` | The whole page on a phone (390 wide, 1x) |
 | `10-phone-reel-stats.png`, `11-phone-reel-notes.png` | The Apple Park series pop-up on a phone: stats, note, the six episodes |
-| `12-save-as-pdf-pages.png` | The Letter pages "Save as PDF" produces. Page 1 is The Short Version on its own |
+| `12-save-as-pdf-pages.png` | The Letter pages "Save as PDF" produces. Page 1 is The Short Version on its own; players don't print, so reels print as the detailed lists |
 
 ## What media kit platforms offer, and what this page takes from them
 
