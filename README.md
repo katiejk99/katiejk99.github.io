@@ -13,7 +13,9 @@ The old `work.html`, `projects.html`, `education.html` and `resume.html` pages r
 ## Media kit (`docs/media-kit/`)
 
 A standalone page for brand outreach, reached from the Media Kit tab on the main
-site or by link. It asks search engines not to index it (`noindex`).
+site, by link, or through search. Its canonical address is
+`https://katiek.im/media-kit/`, so search engines list that one address rather
+than each `?for=` or `&pick=` link you send.
 
 | File | What goes in it |
 |---|---|
