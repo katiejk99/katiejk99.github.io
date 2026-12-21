@@ -13,7 +13,7 @@ window.MEDIA_KIT = {
   sample: true,
   updated: "2026-12-21", // the day you copied these numbers from Insights
   period: "Last 90 Days", // the Insights window the numbers cover
-  email: "katiekim@berkeley.edu",
+  email: "hungy.ktkim@gmail.com", // content-creation inbox
   instagram: "hungy_kt",
 
   // ---------- At a Glance ----------
