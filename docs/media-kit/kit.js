@@ -299,7 +299,7 @@
           cover(r, colorOf(r)),
           el("span", { class: "ig-watch", text: "Watch on Instagram ↗" })
         )
-      : cover(r, colorOf(r));
+      : el("div", { class: "no-player" }, cover(r, colorOf(r)), el("span", { class: "ig-watch no-link", text: "Instagram Link Coming Soon" }));
     const slot = el("div", { class: "player", "data-reel": r.id }, fallback);
     if (r.url) nearScreen.observe(slot);
     return slot;
@@ -327,7 +327,7 @@
         text: "Stats & Notes →",
         onclick: () => openReel(r.id, "push"),
       }),
-    ];
+    ].filter(Boolean);
   }
   function card(r, partner) {
     return el("article", { class: "reel", "data-card": r.id }, player(r), el("div", { class: "cap" }, caption(r, partner)));
@@ -335,6 +335,7 @@
   // Moving a player in the page can reload it, so cards are built once and only
   // moved when the order changes (moveBefore keeps the player playing where supported).
   const cards = new Map();
+  const partnerCards = new Map(); // Partner Work, built with that section below
   function place(grid, node, ref) {
     if (node.isConnected && grid.moveBefore) grid.moveBefore(node, ref);
     else grid.insertBefore(node, ref);
@@ -358,6 +359,7 @@
       if (grid.children[i] !== c) place(grid, c, grid.children[i] || null);
     });
     for (const [id, c] of cards) if (!list.some((r) => r.id === id)) c.hidden = true;
+    for (const [id, c] of partnerCards) $(".cap", c).replaceChildren(...caption(byId[id], true));
   }
 
   // ---------- one reel's stats and notes ----------
@@ -562,7 +564,8 @@
     $("#partners").remove();
     $('.tabs a[href="#partners"]').remove();
   } else {
-    $("[data-partners]").append(...collabs.map((r) => card(r, true)));
+    collabs.forEach((r) => partnerCards.set(r.id, card(r, true)));
+    $("[data-partners]").append(...partnerCards.values());
     if (also.length) {
       const line = $("[data-also]");
       line.hidden = false;

@@ -173,6 +173,35 @@ window.MEDIA_KIT = {
       results: [{ source: "observed", text: "An Apple Park Visitor Center employee recognized me from the reels at checkout." }],
     },
     {
+      id: "yutori",
+      // Still a trial reel, so it isn't on the main feed: no link or player
+      // until it is. Once it's shared to the main feed, put its link in url
+      // (as a trial it was https://www.instagram.com/reel/DhLTEX9SST1/; use the
+      // new link if it changed). Stats pulled Dec 21 at 21:42 UTC, about
+      // 29 hours after posting. Multiples computed against the baseline above.
+      url: "",
+      cover: "",
+      title: "Yutori",
+      place: "Yutori",
+      area: "Palo Alto",
+      posted: "2026-12-20T16:11:30Z",
+      stats: { views: 21201, reach: 17944, likes: 282, comments: 4, saves: 205, shares: 168, avgWatch: 10.78, skip: 27.6 },
+      vs: { shares: 4.9, saves: 4.3, avgWatch: 1.3 },
+      statsNote: "Early Stats · Dec 2026",
+    },
+  ],
+
+  // ---------- Partner work: its own section, not in the reel grid ----------
+  // The section also lists the featured reels that have a partner. Same
+  // fields as a reel, plus:
+  // partner:     the brand
+  // deal:        what kind of collab it was
+  // via:         the program it came through, if any
+  // lead:        the number the card leads with: "engagement", "shares" or "views"
+  // code:        a discount code, if there was one
+  // redemptions: code uses, once the brand shares them; replaces views on the card
+  partnerWork: [
+    {
       id: "cafe-kazka",
       // Posted as a trial reel and shared to the main feed on Dec 21, 2026;
       // the link stayed the same. Stats pulled Dec 21 at 18:48 UTC, about
@@ -191,18 +220,6 @@ window.MEDIA_KIT = {
       vs: { shares: 16, saves: 6.9, avgWatch: 1.3, engagement: 1.8 },
       statsNote: "First-Day Stats · Dec 2026",
     },
-  ],
-
-  // ---------- Partner work: its own section, not in the reel grid ----------
-  // The section also lists the featured reels that have a partner. Same
-  // fields as a reel, plus:
-  // partner:     the brand
-  // deal:        what kind of collab it was
-  // via:         the program it came through, if any
-  // lead:        the number the card leads with: "engagement", "shares" or "views"
-  // code:        a discount code, if there was one
-  // redemptions: code uses, once the brand shares them; replaces views on the card
-  partnerWork: [
     {
       id: "oval-studio",
       partner: "Oval Studio",

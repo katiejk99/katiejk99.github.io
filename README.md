@@ -53,7 +53,7 @@ press **Copy notes.js** (or **Download notes.js**) and paste it over `docs/media
 - `katiek.im/media-kit/` – the whole kit
 - `katiek.im/media-kit/#reel-<id>` – opens one reel's stats and notes, e.g. `#reel-apple-park`
 - `katiek.im/media-kit/?for=Brand%20Name` – "Prepared for Brand Name", and the email button fills in the brand
-- `katiek.im/media-kit/?for=Brand%20Name&pick=<id>,<id>` – those reels first, marked "Picked for You", e.g. `&pick=cafe-kazka,korean-food-la`
+- `katiek.im/media-kit/?for=Brand%20Name&pick=<id>,<id>` – those reels first, marked "Picked for You", e.g. `&pick=yutori,korean-food-la`
 
 **Instagram players:** every card in Featured Reels and Partner Work plays its reel
 through Instagram's embed (from each reel's `url`). Players load as you scroll near
