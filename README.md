@@ -12,8 +12,8 @@ The old `work.html`, `projects.html`, `education.html` and `resume.html` pages r
 
 ## Media kit (`docs/media-kit/`)
 
-A standalone page for brand outreach. It isn't linked from the main site, and it
-asks search engines not to index it (`noindex`), so it's reached by link.
+A standalone page for brand outreach, reached from the Media Kit tab on the main
+site or by link. It asks search engines not to index it (`noindex`).
 
 | File | What goes in it |
 |---|---|
