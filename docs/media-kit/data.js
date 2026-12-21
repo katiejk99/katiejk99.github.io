@@ -169,18 +169,17 @@ window.MEDIA_KIT = {
     },
     {
       id: "cafe-kazka",
-      // Posted as a trial reel, which doesn't show on the profile. Once it's
-      // moved to the main feed, add its link here (it was
-      // https://www.instagram.com/reel/DhMGMG-BhB0/ as a trial; use the new
-      // one if it changed) and pull fresh stats.
-      url: "",
+      // Posted as a trial reel and shared to the main feed on Dec 21, 2026;
+      // the link stayed the same. Stats pulled Dec 21 at 18:48 UTC, about
+      // 19 hours after posting. Multiples computed against the baseline above.
+      url: "https://www.instagram.com/reel/DhMGMG-BhB0/",
       cover: "",
       title: "Café Kazka",
       place: "Café Kazka",
       area: "Foster City",
-      posted: "2026-12-20T23:38:00Z",
-      stats: { views: 18244, reach: 15424, likes: 217, comments: 2, saves: 282, shares: 523, avgWatch: 9.673, skip: 42.2 },
-      vs: { shares: 18, saves: 7, avgWatch: 1.2 },
+      posted: "2026-12-20T23:38:16Z",
+      stats: { views: 24757, reach: 20893, likes: 305, comments: 2, saves: 381, shares: 666, avgWatch: 10.25, skip: 41.0 },
+      vs: { shares: 16, saves: 6.9, avgWatch: 1.3, engagement: 1.8 },
       statsNote: "First-Day Stats · Dec 2026",
     },
   ],

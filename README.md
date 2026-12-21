@@ -33,7 +33,7 @@ stay hidden ("Rates on Request") until `showRates: true`.
 
 **Rules from the handoff:** no em dashes in page copy; feature only the six
 chosen reels (backups are swaps, not shown); a trial reel gets its link only once
-it's on the main feed (Café Kazka's `url` is blank until then); add a brand to
+it's on the main feed (use the new link if it changed); add a brand to
 `alsoWorkedWith` only once it's confirmed OK to show.
 
 **Writing notes:** open `katiek.im/media-kit/?edit` (or the local copy), open a reel,
