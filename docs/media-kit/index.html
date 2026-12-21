@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
+    <title>@hungy_kt · Media Kit</title>
+    <meta name="description" content="Media kit for @hungy_kt: Bay Area restaurants, cafés and bakeries on Instagram. Audience, featured reels with stats, and ways to work together." />
+    <!-- shared by link for outreach, so it stays out of search results -->
+    <meta name="robots" content="noindex" />
+    <!-- the preview card when the link is pasted into an email or a DM -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="@hungy_kt · Media Kit" />
+    <meta property="og:description" content="Bay Area restaurants, cafés and bakeries. Audience, featured reels with stats, and ways to work together." />
+    <meta property="og:image" content="https://katiek.im/icons/katie.jpg" />
+    <meta property="og:url" content="https://katiek.im/media-kit/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/jpeg" href="../icons/banany.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Oswald:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="kit.css" />
+    <!-- numbers and reels live in data.js; your notes on each reel live in notes.js -->
+    <script src="data.js"></script>
+    <script src="notes.js"></script>
+  </head>
+
+  <body class="kit">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="banana" viewBox="0 0 64 64">
+        <path d="M8 34C20 44 40 40 48 20l-1-9h7l1 10C56 46 22 56 8 34Z" fill="#f3c94f" transform="translate(3 3)" />
+        <path
+          d="M8 34C20 44 40 40 48 20l-1-9h7l1 10C56 46 22 56 8 34Z M25 45c7 1 14-1 18-6"
+          fill="none"
+          stroke="#25221e"
+          stroke-width="3.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </svg>
+
+    <aside class="sample-banner" aria-label="Sample data notice" hidden>
+      <b>Sample Data.</b> Every number, place and reel on this page is a placeholder until real Instagram Insights are added.
+    </aside>
+
+    <header class="topbar">
+      <a class="logo" href="#overview" aria-label="@hungy_kt media kit, top">
+        <svg aria-hidden="true"><use href="#banana" /></svg>
+        @hungy_kt
+      </a>
+      <span class="mono">Media Kit · Bay Area, CA</span>
+    </header>
+
+    <div class="book" id="top">
+      <aside class="tabs">
+        <nav aria-label="Sections">
+          <a href="#overview" style="--c: var(--yellow)">Overview</a>
+          <a href="#audience" style="--c: var(--mint)">Audience</a>
+          <a href="#reels" style="--c: var(--sky)">Reels</a>
+          <a href="#partners" style="--c: var(--peach)">Partners</a>
+          <a href="#work-together" style="--c: var(--yellow)">Rates</a>
+          <a href="#contact" style="--c: var(--mint)">Contact</a>
+        </nav>
+      </aside>
+
+      <main class="paper">
+        <!-- ============ OVERVIEW ============ -->
+        <section id="overview">
+          <div class="hero">
+            <figure class="polaroid">
+              <span class="tape" aria-hidden="true"></span>
+              <img src="../icons/katie.jpg" alt="Portrait of Katie Kim" width="720" height="720" />
+              <figcaption>Katie Kim · @hungy_kt</figcaption>
+            </figure>
+            <div class="hero-text">
+              <p class="prepared" hidden>Prepared for <b data-brand></b></p>
+              <p class="mono" data-updated></p>
+              <h1>@hungy_kt</h1>
+              <p class="one-liner">Honest, ranked takes on Bay Area restaurants, cafés and bakeries.</p>
+              <div class="stickers">
+                <span style="--c: var(--peach)">Bay Area</span>
+                <span style="--c: var(--yellow)">Restaurants</span>
+                <span style="--c: var(--mint)">Cafés &amp; Bakeries</span>
+              </div>
+              <ul class="creds">
+                <li><b>Top 1,000 on Beli</b> · around #840 in the world</li>
+                <li><b>1,600+ places</b> ranked and reviewed</li>
+              </ul>
+              <p class="cta">
+                <a class="btn" data-mailto href="#contact">Work With Me</a>
+                <a class="btn alt" href="#reels">See Featured Reels</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="sec-head small">
+            <h2>At a Glance</h2>
+            <span class="mono" data-period></span>
+          </div>
+          <div class="tiles" data-tiles></div>
+          <p class="footnote" data-method></p>
+        </section>
+
+        <!-- ============ AUDIENCE ============ -->
+        <section id="audience">
+          <div class="sec-head">
+            <h2>Audience</h2>
+            <span class="mono">Who Follows @hungy_kt</span>
+          </div>
+          <div class="aud">
+            <figure class="card" data-chart="cities">
+              <figcaption class="mono">Top Cities · % of Followers</figcaption>
+            </figure>
+            <figure class="card" data-chart="ages">
+              <figcaption class="mono">Age · % of Followers</figcaption>
+            </figure>
+            <figure class="card" data-chart="countries">
+              <figcaption class="mono">Top Countries · % of Followers</figcaption>
+            </figure>
+            <figure class="card" data-chart="gender">
+              <figcaption class="mono">Gender · % of Followers</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ============ FEATURED REELS ============ -->
+        <section id="reels">
+          <div class="sec-head">
+            <h2>Featured Reels</h2>
+            <span class="mono">Tap a Reel for Its Stats and My Notes</span>
+          </div>
+          <div class="toolbar">
+            <div class="chips" role="group" aria-label="Filter reels" data-filters></div>
+            <label class="sort">
+              <span class="mono">Sort</span>
+              <select data-sort>
+                <option value="featured">Featured Order</option>
+                <option value="views">Most Viewed</option>
+                <option value="saves">Most Saved</option>
+                <option value="shares">Most Shared</option>
+                <option value="er">Highest Engagement</option>
+                <option value="newest">Newest</option>
+              </select>
+            </label>
+          </div>
+          <p class="summary" data-summary aria-live="polite"></p>
+          <div class="reels" data-reels></div>
+          <!-- printed instead of the pop-ups, so a PDF carries every reel's stats and notes -->
+          <div class="print-only" data-print-reels></div>
+        </section>
+
+        <!-- ============ PARTNERS ============ -->
+        <section id="partners">
+          <div class="sec-head">
+            <h2>Partners</h2>
+            <span class="mono">Brands I've Worked With</span>
+          </div>
+          <div class="partners" data-partners></div>
+        </section>
+
+        <!-- ============ WORK TOGETHER ============ -->
+        <section id="work-together">
+          <div class="sec-head">
+            <h2>Work Together</h2>
+            <span class="mono" data-rates-note></span>
+          </div>
+          <div class="stickies packages" data-packages></div>
+          <div class="addons">
+            <div class="margin"><div class="mono">Add-Ons</div></div>
+            <ul data-addons></ul>
+          </div>
+          <p class="mono steps-head">How It Works</p>
+          <ol class="steps">
+            <li><b>Say hi.</b> Tell me what you'd like to promote and when.</li>
+            <li><b>I visit and film.</b> A normal visit, so the reel shows what your guests actually get.</li>
+            <li><b>You review.</b> You see the cut before it goes live, with one round of changes.</li>
+            <li><b>It goes live.</b> A collab post, then a stats report 7 days later.</li>
+          </ol>
+        </section>
+
+        <!-- ============ CONTACT ============ -->
+        <section id="contact" class="contact">
+          <h2>Let's Eat</h2>
+          <p>Restaurants, cafés, bakeries and food brands in the Bay Area: I'd love to hear what you're cooking.</p>
+          <p class="contact-btns">
+            <a class="btn" data-mailto href="#contact">Email Me</a>
+            <a class="btn alt" data-dm href="https://ig.me/m/hungy_kt">DM on Instagram</a>
+            <button type="button" class="btn alt" data-copy-email>Copy Email</button>
+            <button type="button" class="btn alt" data-print>Save as PDF</button>
+          </p>
+          <p class="mono email-line" data-email-line></p>
+          <div class="sign"><svg aria-hidden="true"><use href="#banana" /></svg></div>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <span data-footer-method></span>
+      <br />© 2026 Katie Kim · <a href="../">katiek.im</a>
+    </footer>
+
+    <!-- one reel's stats and notes; filled in by kit.js -->
+    <dialog class="sheet" aria-labelledby="sheet-title">
+      <button type="button" class="close" data-close aria-label="Close">×</button>
+      <div class="sheet-body" data-sheet></div>
+    </dialog>
+
+    <!-- edit mode (?edit): write notes in the pop-ups, then copy them into notes.js -->
+    <div class="editbar" hidden>
+      <span><b>Edit Mode.</b> Open a reel and write in its note. Drafts are kept in this browser only.</span>
+      <button type="button" class="btn" data-export="copy">Copy notes.js</button>
+      <button type="button" class="btn alt" data-export="download">Download notes.js</button>
+      <button type="button" class="btn alt" data-export="discard">Discard Drafts</button>
+    </div>
+
+    <div class="tip" role="status" hidden></div>
+    <div class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="kit.js"></script>
+  </body>
+</html>

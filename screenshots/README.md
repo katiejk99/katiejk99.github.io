@@ -12,3 +12,9 @@ A record of how the site looked at each redesign. This folder sits outside
   appeared as a blue bar along the top.
 - `after/` — the redesigned site, every tab, on desktop (1280×900) and
   phone (390×844), numbered in tab order.
+
+## 2026-12-21 — media kit
+
+- `2026-12-21-media-kit/` — the first framework of `docs/media-kit/`, with sample
+  data: desktop and phone renders, the reel pop-up, brand links, edit mode and
+  the PDF. Its README has the research on media kit platforms behind it.
