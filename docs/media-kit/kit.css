@@ -101,22 +101,14 @@
 }
 .tile .value { font-weight: 500; font-size: 44px; line-height: 1.05; letter-spacing: 0; }
 .tile .hint { font-size: 14px; line-height: 1.35; color: var(--soft); }
-.delta {
-  align-self: flex-start;
-  padding: 1px 8px;
-  font-size: 13.5px;
-  line-height: 1.35;
-  background: #fff;
-  border: 1.5px solid var(--ink);
-  border-radius: 12px;
-}
-.delta.up { background: color-mix(in srgb, var(--mint) 55%, #fff); }
-.delta.down { background: color-mix(in srgb, var(--peach) 45%, #fff); }
 .footnote { max-width: 46em; margin: 14px 0 0; font-size: 14px; color: var(--soft); }
 
 /* the short version: best reels, audience, collabs */
-.brief { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 16px; margin-top: 16px; align-items: start; }
+/* the same three columns and gaps as the tiles above, every card as tall as the tallest */
+.brief { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
 .brief-col {
+  display: flex;
+  flex-direction: column;
   padding: 13px 16px 12px;
   background: #fff;
   border: 2px solid var(--ink);
@@ -130,7 +122,7 @@
 .brief li span { display: block; font-size: 14.5px; color: var(--soft); }
 .brief li a { display: block; color: inherit; text-decoration: none; }
 .brief li a:hover b, .brief li a:focus-visible b { text-decoration: underline; }
-.brief .more { font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink); }
+.brief .more { margin-top: auto; align-self: flex-start; font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink); }
 .brief-contact { margin: 16px 0 0; font-size: 17px; }
 .brief-contact a { color: var(--ink); }
 
@@ -362,7 +354,6 @@ dialog.sheet::backdrop { background: rgba(37, 34, 30, .5); }
 }
 .rstat .mono { font-size: 11px; line-height: 1.3; }
 .rstat b { font-size: 27px; font-weight: 500; line-height: 1.1; }
-.rstat .delta { font-size: 12.5px; padding: 0 7px; }
 .rstat .hint { font-size: 13px; line-height: 1.3; color: var(--soft); }
 .stats-note { margin: 0 0 6px; }
 .series { margin: 0 0 22px; }

@@ -19,7 +19,7 @@ than each `?for=` or `&pick=` link you send.
 
 | File | What goes in it |
 |---|---|
-| `data.js` | Every number: 2026 reel totals, the median-reel baseline, audience counts, the six featured reels, partner work, packages and rates |
+| `data.js` | Every number: 2026 reel totals, audience counts, the six featured reels, partner work, packages and rates |
 | `notes.js` | Your written note on each reel, keyed by reel id. `==words==` highlights them; the first highlight also shows on the reel's card |
 | `covers/` | Reel covers, 9:16 JPGs (up to 720×1280, under 200 KB), named in each reel's `cover`. They're the reels' own Instagram thumbnails (Windsor's `media_thumbnail_url`), saved here because those links expire. A cover shows in the pop-up, and on a card until its Instagram player loads |
 | `index.html` | Page copy: headline, stickers, credentials, how-it-works steps |
@@ -29,13 +29,15 @@ than each `?for=` or `&pick=` link you send.
 account hungy_kt) or Instagram Insights, paste them into `data.js` as they are, and
 change `asOf`, which dates every number on the page ("As of Dec 2026"). The page
 rounds every number down for display (324,747 shows as 324K), and engagement is
-(likes + comments + shares + saves) ÷ views. Each reel's `vs` multiples compare it
-with the median reel in `baseline`; recompute them if that window changes. Rates
+(likes + comments + shares + saves) ÷ views. The page shows raw numbers only, never
+comparisons with your other reels. Each reel's `vs` multiples (against the median
+reel in `baseline`) only choose whether its line in The Short Version shows shares
+or saves. Rates
 stay hidden ("Rates on Request") until `showRates: true`.
 
 **The Short Version:** the one-screen summary at the top, for people who won't
-scroll to the reels: the 2026 totals, each featured reel's views and its biggest
-multiple, the audience, the collabs and how to reach you. It's built from
+scroll to the reels: the 2026 totals, each featured reel's views and its shares or
+saves, the audience, the collabs and how to reach you. It's built from
 `data.js`, so it changes with the numbers. Printed or saved as a PDF, it's page 1
 on its own.
 
