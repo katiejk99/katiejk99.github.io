@@ -107,7 +107,7 @@ window.MEDIA_KIT = {
     {
       id: "dim-sum-symphony",
       url: "https://www.instagram.com/reel/DWK3saUjChm/",
-      cover: "",
+      cover: "covers/dim-sum-symphony.jpg",
       title: "Dim Sum Symphony",
       place: "Nova Vista Symphony",
       area: "",
@@ -118,7 +118,7 @@ window.MEDIA_KIT = {
     {
       id: "in-n-out",
       url: "https://www.instagram.com/reel/DZO9zvCOMpa/",
-      cover: "",
+      cover: "covers/in-n-out.jpg",
       title: "In-N-Out for the Road",
       place: "In-N-Out",
       area: "",
@@ -130,7 +130,7 @@ window.MEDIA_KIT = {
     {
       id: "korean-food-la",
       url: "https://www.instagram.com/reel/DcuZP1rv5wZ/",
-      cover: "",
+      cover: "covers/korean-food-la.jpg",
       title: "Korean Food in LA",
       place: "Jinsol Gukbap + Rōk Cafe",
       area: "Los Angeles",
@@ -141,7 +141,7 @@ window.MEDIA_KIT = {
     {
       id: "state-bird",
       url: "https://www.instagram.com/reel/Ddra67CNXJA/",
-      cover: "",
+      cover: "covers/state-bird.jpg",
       title: "State Bird Provisions",
       place: "State Bird Provisions",
       area: "San Francisco",
@@ -152,7 +152,7 @@ window.MEDIA_KIT = {
     {
       id: "apple-park",
       url: "https://www.instagram.com/reel/DdFsyojPGDj/",
-      cover: "",
+      cover: "covers/apple-park.jpg",
       title: "Apple Park Water Bottle Quest",
       place: "Apple Park Visitor Center",
       area: "Cupertino",
@@ -180,7 +180,7 @@ window.MEDIA_KIT = {
       // new link if it changed). Stats pulled Dec 21 at 21:42 UTC, about
       // 29 hours after posting. Multiples computed against the baseline above.
       url: "",
-      cover: "",
+      cover: "covers/yutori.jpg",
       title: "Yutori",
       place: "Yutori",
       area: "Palo Alto",
@@ -207,7 +207,7 @@ window.MEDIA_KIT = {
       // the link stayed the same. Stats pulled Dec 21 at 18:48 UTC, about
       // 19 hours after posting. Multiples computed against the baseline above.
       url: "https://www.instagram.com/reel/DhMGMG-BhB0/",
-      cover: "",
+      cover: "covers/cafe-kazka.jpg",
       title: "Café Kazka",
       place: "Café Kazka",
       area: "Foster City",
@@ -226,7 +226,7 @@ window.MEDIA_KIT = {
       deal: "Creator Collab",
       lead: "engagement",
       url: "https://www.instagram.com/reel/DdEtF3kTPU7/",
-      cover: "",
+      cover: "covers/oval-studio.jpg",
       title: "Oval Studio Salt Bread",
       place: "Oval Studio",
       area: "",
@@ -242,7 +242,7 @@ window.MEDIA_KIT = {
       code: "PAN12",
       redemptions: null,
       url: "https://www.instagram.com/reel/DcCx8z9uRKL/",
-      cover: "",
+      cover: "covers/hanpoom-pan.jpg",
       title: "Hanpoom Eisenberg Pan",
       place: "Hanpoom",
       area: "",

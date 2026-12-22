@@ -4,7 +4,7 @@
 the Instagram Insights numbers as of Dec 2026 (pulled through Windsor.ai). Each
 card plays its reel through Instagram's embed. Instagram can't be reached from the
 browser these were rendered in, so the cards show what they show before a player
-loads: a colored cover with the view count, linking to the reel.
+loads: the reel's thumbnail with its view count, linking to the reel.
 
 ## Renders
 

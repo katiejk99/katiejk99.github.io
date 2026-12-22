@@ -206,7 +206,8 @@
 /* two cards a row, one on phones: an Instagram player is at least about 320px wide */
 .reels { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 30px 24px; align-items: start; }
 .reel {
-  position: relative; /* above the notebook's margin line where cards reach over it */
+  position: relative;
+  z-index: 1; /* always above the notebook's red margin line */
   display: block;
   padding: 10px 10px 14px;
   background: #fff;
@@ -225,6 +226,10 @@
   border: 1.5px solid var(--ink) !important;
   border-radius: 4px !important;
 }
+/* a card narrower than Instagram's 326px player (phones): the player is laid out
+   at 326px and scaled down to fit, so Instagram's own layout isn't squeezed */
+.player.scaled { overflow: hidden; }
+.player.scaled iframe.instagram-media { width: 326px !important; max-width: none !important; transform: scale(var(--ig-scale, 1)); transform-origin: 0 0; }
 /* before the player loads, or if Instagram is blocked: the cover links to the reel */
 .ig-fallback { display: block; text-decoration: none; }
 .ig-watch { display: block; margin-top: 8px; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; text-decoration: underline; }
@@ -342,6 +347,7 @@ dialog.sheet::backdrop { background: rgba(37, 34, 30, .5); }
 .sheet-media { position: sticky; top: 0; align-self: start; display: grid; gap: 16px; justify-items: start; }
 .sheet-media .frame { width: 100%; aspect-ratio: 9 / 16; border-width: 2px; transform: rotate(-1.5deg); box-shadow: 4px 6px 0 var(--shadow); }
 .sheet-media .btn { margin: 0; }
+.sheet-cover { display: block; width: 100%; }
 .no-link { margin: 0; }
 .kicker { margin: 0; }
 .sheet-title { margin: 4px 52px 6px 0; font-family: var(--title); font-weight: 700; font-size: 48px; line-height: 1; }
@@ -536,8 +542,9 @@ footer a { color: inherit; }
   .brief { grid-template-columns: 1fr; }
   .bar-row { grid-template-columns: minmax(0, 7.5em) 1fr 2.8em; }
   .toolbar { align-items: flex-start; }
-  /* phones: cards run edge to edge, a little into the notebook margin, to give the player room */
-  .reels { gap: 22px 14px; margin: 0 -8px 0 -20px; }
+  /* phones: cards stay right of the red margin line and reach a little into the
+     right-hand margin, to give the player room */
+  .reels { gap: 22px 14px; margin: 0 -8px 0 -6px; }
   .reel { padding: 0 0 12px; }
   .reel .cap { padding: 12px 12px 0; }
   .reel .ig-watch { padding: 0 12px; }
