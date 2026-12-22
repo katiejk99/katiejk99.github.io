@@ -283,9 +283,10 @@
     });
     return igScript;
   }
-  // Instagram builds its player for 326px and up. On a narrower card, lay it out
-  // at 326px and scale it down to fit, instead of squeezing its layout.
-  const IG_MIN = 326;
+  // Instagram's player squeezes its header below about 380px: a long audio name
+  // wraps to three lines and runs into the video. So on a card narrower than
+  // 400px, lay the player out at 400px and scale it down to fit.
+  const IG_MIN = 400;
   function fitPlayer(slot) {
     const f = $("iframe", slot);
     if (!f) return;

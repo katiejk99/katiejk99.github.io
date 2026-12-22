@@ -216,10 +216,10 @@
   border: 1.5px solid var(--ink) !important;
   border-radius: 4px !important;
 }
-/* a card narrower than Instagram's 326px player (phones): the player is laid out
-   at 326px and scaled down to fit, so Instagram's own layout isn't squeezed */
+/* a card narrower than 400px: the player is laid out at 400px and scaled down to
+   fit (kit.js, IG_MIN), so Instagram's header isn't squeezed */
 .player.scaled { overflow: hidden; }
-.player.scaled iframe.instagram-media { width: 326px !important; max-width: none !important; transform: scale(var(--ig-scale, 1)); transform-origin: 0 0; }
+.player.scaled iframe.instagram-media { width: 400px !important; max-width: none !important; transform: scale(var(--ig-scale, 1)); transform-origin: 0 0; }
 /* before the player loads, or if Instagram is blocked: the cover links to the reel */
 .ig-fallback { display: block; text-decoration: none; }
 .ig-watch { display: block; margin-top: 8px; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; text-decoration: underline; }

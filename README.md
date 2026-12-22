@@ -60,8 +60,9 @@ press **Copy notes.js** (or **Download notes.js**) and paste it over `docs/media
 **Instagram players:** every card in Featured Reels and Partner Work plays its reel
 through Instagram's embed (from each reel's `url`). Players load as you scroll near
 them. If Instagram is blocked, a card keeps its cover, which links to the reel.
-Instagram's player needs 326px, so on a narrower phone card it's laid out at
-326px and scaled down to fit, rather than squeezed.
+Below about 380px, Instagram's player squeezes its header (a long audio name wraps
+to three lines and runs into the video), so on a card narrower than 400px it's laid
+out at 400px and scaled down to fit.
 
 **Save as PDF** prints every reel's stats and notes, since the players and pop-ups don't print.
 
