@@ -53,7 +53,7 @@ window.MEDIA_KIT = {
   // total is the followers Instagram has location, age and gender for
   // (followers is the full count). Cities only list places with 3+ followers.
   audience: {
-    followers: 889, // Windsor, Dec 21, 2026 at 18:57 UTC
+    followers: 892, // Windsor, Dec 22, 2026 at 19:53 UTC
     total: 876,
     bayArea: 235, // San Francisco, San Jose, Santa Clara, Mountain View, Sunnyvale,
     // Fremont, Oakland, Berkeley, Milpitas, Redwood City, South San Francisco,
@@ -176,18 +176,16 @@ window.MEDIA_KIT = {
     },
     {
       id: "yutori",
-      // Still a trial reel, so it isn't on the main feed: no link or player
-      // until it is. Once it's shared to the main feed, put its link in url
-      // (as a trial it was https://www.instagram.com/reel/DhLTEX9SST1/; use the
-      // new link if it changed). Stats pulled Dec 21 at 21:42 UTC, about
-      // 29 hours after posting. Multiples computed against the baseline above.
-      url: "",
+      // Posted as a trial reel and shared to the main feed by Dec 22, 2026;
+      // the link stayed the same. Stats pulled Dec 22 at 19:52 UTC, about
+      // 51 hours after posting. Multiples computed against the baseline above.
+      url: "https://www.instagram.com/reel/DhLTEX9SST1/",
       cover: "covers/yutori.jpg",
       title: "Yutori",
       place: "Yutori",
       area: "Palo Alto",
       posted: "2026-12-20T16:11:30Z",
-      stats: { views: 21201, reach: 17944, likes: 282, comments: 4, saves: 205, shares: 168, avgWatch: 10.78, skip: 27.6 },
+      stats: { views: 21806, reach: 18493, likes: 296, comments: 10, saves: 210, shares: 172, avgWatch: 10.796, skip: 27.7 },
       vs: { shares: 4.9, saves: 4.3, avgWatch: 1.3 },
       statsNote: "Early Stats · Dec 2026",
     },
@@ -206,8 +204,8 @@ window.MEDIA_KIT = {
     {
       id: "cafe-kazka",
       // Posted as a trial reel and shared to the main feed on Dec 21, 2026;
-      // the link stayed the same. Stats pulled Dec 21 at 18:48 UTC, about
-      // 19 hours after posting. Multiples computed against the baseline above.
+      // the link stayed the same. Stats pulled Dec 22 at 19:52 UTC, about
+      // 44 hours after posting. Multiples computed against the baseline above.
       url: "https://www.instagram.com/reel/DhMGMG-BhB0/",
       cover: "covers/cafe-kazka.jpg",
       title: "Café Kazka",
@@ -218,9 +216,9 @@ window.MEDIA_KIT = {
       via: "Snackpass Creators Program",
       lead: "shares",
       posted: "2026-12-20T23:38:16Z",
-      stats: { views: 24757, reach: 20893, likes: 305, comments: 2, saves: 381, shares: 666, avgWatch: 10.25, skip: 41.0 },
-      vs: { shares: 16, saves: 6.9, avgWatch: 1.3, engagement: 1.8 },
-      statsNote: "First-Day Stats · Dec 2026",
+      stats: { views: 33369, reach: 27593, likes: 427, comments: 10, saves: 517, shares: 973, avgWatch: 10.283, skip: 41.8 },
+      vs: { shares: 18, saves: 7.0, avgWatch: 1.3, engagement: 1.9 },
+      statsNote: "Early Stats · Dec 2026",
     },
     {
       id: "oval-studio",
