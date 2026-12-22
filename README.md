@@ -12,8 +12,8 @@ The old `work.html`, `projects.html`, `education.html` and `resume.html` pages r
 
 ## Media kit (`docs/media-kit/`)
 
-A standalone page for brand outreach, reached from the Media Kit tab on the main
-site, by link, or through search. Its canonical address is
+A standalone page for brand outreach, reached from the Media Kit button in the main
+site's top bar, by link, or through search. Its canonical address is
 `https://katiek.im/media-kit/`, so search engines list that one address rather
 than each `?for=` or `&pick=` link you send.
 

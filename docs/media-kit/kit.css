@@ -40,8 +40,6 @@
 .sample-banner b { font-weight: 500; }
 
 /* ---------- the way back to the main site, top right ---------- */
-.topbar-end { display: flex; align-items: center; gap: 18px; }
-.home-link { margin-right: 0; padding: 7px 12px; font-size: 12px; white-space: nowrap; }
 
 /* ---------- overview ---------- */
 .hero {
@@ -574,7 +572,7 @@ footer a { color: inherit; }
   @page { margin: 12mm; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { display: block; font-size: 11.5pt; background: #fff; }
-  .tabs, .toolbar, .cta, .contact-btns, .editbar, .tip, .toast, dialog, .sign, .note-tools, .home-link { display: none !important; }
+  .tabs, .toolbar, .cta, .contact-btns, .editbar, .tip, .toast, dialog, .sign, .note-tools, .top-link { display: none !important; }
   .topbar, .book { max-width: none; margin: 0; padding: 0 0 8px; }
   .paper { padding: 0; background: none; border: 0; box-shadow: none; }
   .paper::before, .paper::after { display: none; }
