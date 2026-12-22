@@ -107,7 +107,14 @@
   const mailto = `mailto:${K.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   $$("[data-mailto]").forEach((a) => (a.href = mailto));
   $("[data-dm]").href = `https://ig.me/m/${K.instagram}`;
-  $("[data-email-line]").textContent = `${K.email} · @${K.instagram}`;
+  // the profiles, linked: "@hungy_kt on Instagram and Threads"
+  const profiles = [
+    { name: "Instagram", url: `https://www.instagram.com/${K.instagram}/` },
+    K.threads && { name: "Threads", url: `https://www.threads.com/@${K.threads}` },
+  ].filter(Boolean);
+  const profileLink = (p) => el("a", { href: p.url, target: "_blank", rel: "noopener", text: p.name });
+  const profileLinks = () => profiles.flatMap((p, i) => [i ? " and " : "", profileLink(p)]).filter(Boolean);
+  $("[data-email-line]").append(`${K.email} · @${K.instagram} on `, ...profileLinks());
   $$("[data-as-of]").forEach((n) => (n.textContent = asOfText));
 
   // ---------- The Short Version: headline numbers ----------
@@ -665,8 +672,8 @@
     el("span", { class: "mono", text: "Work With Me" }),
     " ",
     el("a", { href: mailto, text: K.email }),
-    " · ",
-    el("a", { href: `https://www.instagram.com/${K.instagram}/`, target: "_blank", rel: "noopener", text: `@${K.instagram}` })
+    ` · @${K.instagram} on `,
+    ...profileLinks()
   );
 
   // ---------- Work Together ----------

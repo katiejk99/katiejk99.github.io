@@ -21,6 +21,7 @@ window.MEDIA_KIT = {
   asOf: "2026-12-21", // the day these numbers were pulled; shown as "As of Dec 2026"
   email: "hungy.ktkim@gmail.com", // content-creation inbox
   instagram: "hungy_kt",
+  threads: "hungy_kt", // linked next to Instagram; leave blank to hide
 
   // ---------- The Short Version: every reel posted in 2026 ----------
   year: {
