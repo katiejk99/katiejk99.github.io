@@ -21,7 +21,7 @@ than each `?for=` or `&pick=` link you send.
 |---|---|
 | `data.js` | Every number: 2026 reel totals, the median-reel baseline, audience counts, the six featured reels, partner work, packages and rates |
 | `notes.js` | Your written note on each reel, keyed by reel id. `==words==` highlights them; the first highlight also shows on the reel's card |
-| `covers/` (create it) | Optional reel covers, 9:16 JPGs (about 720×1280, under 200 KB), named in each reel's `cover`. A cover shows in the pop-up, and on a card until its Instagram player loads |
+| `covers/` | Reel covers, 9:16 JPGs (up to 720×1280, under 200 KB), named in each reel's `cover`. They're the reels' own Instagram thumbnails (Windsor's `media_thumbnail_url`), saved here because those links expire. A cover shows in the pop-up, and on a card until its Instagram player loads |
 | `index.html` | Page copy: headline, stickers, credentials, how-it-works steps |
 | `kit.js`, `kit.css` | How it renders; builds on `../style.css` |
 
@@ -58,6 +58,8 @@ press **Copy notes.js** (or **Download notes.js**) and paste it over `docs/media
 **Instagram players:** every card in Featured Reels and Partner Work plays its reel
 through Instagram's embed (from each reel's `url`). Players load as you scroll near
 them. If Instagram is blocked, a card keeps its cover, which links to the reel.
+Instagram's player needs 326px, so on a narrower phone card it's laid out at
+326px and scaled down to fit, rather than squeezed.
 
 **Save as PDF** prints every reel's stats and notes, since the players and pop-ups don't print.
 

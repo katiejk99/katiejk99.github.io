@@ -275,12 +275,35 @@
     });
     return igScript;
   }
+  // Instagram builds its player for 326px and up. On a narrower card, lay it out
+  // at 326px and scale it down to fit, instead of squeezing its layout.
+  const IG_MIN = 326;
+  function fitPlayer(slot) {
+    const f = $("iframe", slot);
+    if (!f) return;
+    const scale = Math.min(1, slot.clientWidth / IG_MIN);
+    slot.classList.toggle("scaled", scale < 1);
+    slot.style.setProperty("--ig-scale", scale);
+    slot.style.height = scale < 1 ? `${f.offsetHeight * scale}px` : ""; // the scaled player's height on the page
+  }
+  const playerResized = new ResizeObserver((entries) => entries.forEach((en) => fitPlayer(en.target.closest(".player")))); // embed.js sets the height
+  const playerAdded = new MutationObserver((records) =>
+    records.forEach((rec) =>
+      rec.addedNodes.forEach((n) => {
+        if (n.tagName !== "IFRAME") return;
+        playerResized.observe(n);
+        fitPlayer(rec.target);
+      })
+    )
+  );
+  addEventListener("resize", () => $$(".player").forEach(fitPlayer));
   const nearScreen = new IntersectionObserver(
     (entries) =>
       entries.forEach((en) => {
         if (!en.isIntersecting) return;
         nearScreen.unobserve(en.target);
         const r = byId[en.target.dataset.reel];
+        playerAdded.observe(en.target, { childList: true });
         // embed.js swaps this blockquote for the player; the cover inside stays if it can't
         en.target.replaceChildren(
           el("blockquote", { class: "instagram-media", "data-instgrm-permalink": r.url, "data-instgrm-version": "14" }, ...en.target.childNodes)
@@ -456,7 +479,13 @@
     const posted = r.posted && `${r.series ? "Finale posted" : "Posted"} ${day(r.posted)}`;
     const meta = [...where(r), posted, r.code && `Code ${r.code}`].filter(Boolean).join(" · ");
 
-    const media = el("div", { class: "sheet-media" }, cover(r, colorOf(r)));
+    // the thumbnail opens the reel too; the button below is the one keyboards and screen readers use
+    const pic = cover(r, colorOf(r));
+    const media = el(
+      "div",
+      { class: "sheet-media" },
+      r.url ? el("a", { class: "sheet-cover", href: r.url, target: "_blank", rel: "noopener", tabindex: "-1", "aria-hidden": "true" }, pic) : pic
+    );
     if (r.url) media.append(el("a", { class: "btn", href: r.url, target: "_blank", rel: "noopener", text: "Watch on Instagram ↗" }));
     else media.append(el("p", { class: "mono no-link", text: "Instagram Link Coming Soon" }));
 
