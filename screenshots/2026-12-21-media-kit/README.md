@@ -2,23 +2,24 @@
 
 `docs/media-kit/` with the handoff doc's six featured reels, two partner reels and
 the Instagram Insights numbers as of Dec 2026 (pulled through Windsor.ai). Each
-card plays its reel through Instagram's embed. Instagram can't be reached from the
-browser these were rendered in, so the cards show what they show before a player
-loads: the reel's thumbnail with its view count, linking to the reel.
+card plays its reel through Instagram's embed. Instagram was blocked in the browser
+these were rendered in, so the cards show what they show before a player loads: the
+reel's thumbnail with its view count, linking to the reel. The kit shows one tab at
+a time, so the full-page shots are the Overview tab.
 
 ## Renders
 
 | File | What it shows |
 |---|---|
-| `1-desktop-full.png` | The whole page, desktop (1280 wide, 1x) |
+| `1-desktop-full.png` | The Overview tab, desktop (1280 wide, 1x) |
 | `2-desktop-top.png` | The top of the page and The Short Version: 2026 totals, best reels, audience and collabs on one screen |
-| `3-desktop-reels-grid.png` | Featured reels, two a row: the player (here its cover), then views, shares, saves, the first highlighted note and Stats & Notes |
+| `3-desktop-reels-grid.png` | The Reels tab, two a row: the player (here its cover), then views, shares, saves, the first highlighted note and Stats & Notes |
 | `4-desktop-reel-stats.png` | One reel's pop-up: 8 raw stats, the note |
 | `5-brand-link-top.png` | `?for=Your Brand`: the "Prepared for" stamp |
 | `6-brand-link-picked-reels.png` | `&pick=yutori,korean-food-la`: picked reels first |
 | `7-edit-mode-note.png` | `?edit`: writing a note and highlighting words in it |
 | `8-edit-mode-bar.png` | `?edit`: the bar that exports `notes.js` |
-| `9-phone-full.png` | The whole page on a phone (390 wide, 1x) |
+| `9-phone-full.png` | The Overview tab on a phone (390 wide, 1x), with the tabs above it |
 | `10-phone-reel-stats.png`, `11-phone-reel-notes.png` | The Apple Park series pop-up on a phone: stats, note, the six episodes |
 | `12-save-as-pdf-pages.png` | The Letter pages "Save as PDF" produces. Page 1 is The Short Version on its own; players don't print, so reels print as the detailed lists |
 

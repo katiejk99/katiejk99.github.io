@@ -289,7 +289,7 @@
   const IG_MIN = 400;
   function fitPlayer(slot) {
     const f = $("iframe", slot);
-    if (!f) return;
+    if (!f || !slot.clientWidth) return; // its tab is hidden; the ResizeObserver refits it when it shows
     const scale = Math.min(1, slot.clientWidth / IG_MIN);
     slot.classList.toggle("scaled", scale < 1);
     slot.style.setProperty("--ig-scale", scale);
@@ -557,7 +557,7 @@
     if (pushed) {
       pushed = false;
       history.back();
-    } else history.replaceState(history.state, "", location.pathname + location.search);
+    } else history.replaceState(history.state, "", location.pathname + location.search + (tab && tab !== tabIds[0] ? "#" + tab : ""));
   });
   $("[data-close]").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => e.target === dlg && dlg.close()); // click outside the sheet
@@ -597,7 +597,7 @@
   const also = K.alsoWorkedWith || [];
   const snack = K.snackpass?.url ? K.snackpass : null;
   if (!collabs.length && !also.length && !snack) {
-    $("#partners").remove();
+    $("#tab-partners").remove();
     $('.tabs a[href="#partners"]').remove();
   } else {
     collabs.forEach((r) => partnerCards.set(r.id, card(r, true)));
@@ -637,7 +637,7 @@
     {
       title: "Best Reels",
       items: [...reels].sort(sorters.featured).map((r) => item(r.title, [headline(r), r.partner && r.deal].filter(Boolean).join(" · "), `#reel-${r.id}`)),
-      more: ["#reels", "Every Reel, With Stats ↓"],
+      more: ["#reels", "Every Reel, With Stats →"],
     },
     {
       title: "Audience",
@@ -647,7 +647,7 @@
         topAge && item(pct(share(topAge[1]), 0), `aged ${topAge[0]}`),
         topCountry && item(pct(share(topCountry[1]), 0), inCountry(topCountry[0])),
       ].filter(Boolean),
-      more: ["#audience", "Full Breakdown ↓"],
+      more: ["#audience", "Full Breakdown →"],
     },
     {
       title: "Collabs",
@@ -655,7 +655,7 @@
         // the Snackpass media kit link sits once, under Partner Work
         ...collabs.map((r) => item(r.partner, [r.deal, r.via && `via ${r.via}`, r.code && `code ${r.code}`].filter(Boolean).join(" · "), `#reel-${r.id}`)),
       ],
-      more: ["#partners", "Partner Work ↓"],
+      more: ["#partners", "Partner Work →"],
     },
   ].filter((c) => c.items.length);
   $("[data-brief]").append(
@@ -665,7 +665,7 @@
         { class: "brief-col" },
         el("p", { class: "mono", text: c.title }),
         el("ul", {}, c.items),
-        $(c.more[0]) ? el("a", { class: "more", href: c.more[0], text: c.more[1] }) : null
+        $("#tab-" + c.more[0].slice(1)) ? el("a", { class: "more", href: c.more[0], text: c.more[1] }) : null
       )
     )
   );
@@ -770,25 +770,55 @@
   });
   document.addEventListener("scroll", () => (tip.hidden = true), { passive: true });
 
-  // ---------- section tabs follow the scroll ----------
+  // ---------- tabs: one section at a time, like the main site ----------
+  // The URL hash picks the tab (#audience, #reels, ...), so links, the back
+  // button and bookmarks all work. Sections are named "tab-..." so a hash never
+  // makes the browser jump past the header. A reel's link (#reel-...) opens its
+  // pop-up over whichever tab is showing.
   const tabs = $$(".tabs a");
-  const spy = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        tabs.forEach((t) => {
-          const on = t.getAttribute("href") === "#" + en.target.id;
-          t.classList.toggle("on", on);
-          if (on) {
-            t.setAttribute("aria-current", "true");
-            t.parentElement.scrollTo({ left: Math.max(0, t.offsetLeft - 24) });
-          } else t.removeAttribute("aria-current");
-        });
-      });
-    },
-    { rootMargin: "-35% 0px -60% 0px" }
-  );
-  $$(".paper > section").forEach((s) => spy.observe(s));
+  const sections = $$(".paper > section");
+  const tabIds = sections.map((s) => s.id.replace("tab-", ""));
+  let tab = null;
+  function showTab(id, scroll) {
+    if (!tabIds.includes(id)) id = tabIds[0];
+    tab = id;
+    sections.forEach((s) => s.classList.toggle("active", s.id === "tab-" + id));
+    tabs.forEach((t) => {
+      const on = t.getAttribute("href") === "#" + id;
+      t.classList.toggle("on", on);
+      if (on) {
+        t.setAttribute("aria-current", "page");
+        t.parentElement.scrollTo({ left: Math.max(0, t.offsetLeft - 24) });
+      } else t.removeAttribute("aria-current");
+    });
+    if (scroll) {
+      const top = $(".book").getBoundingClientRect().top + scrollY - 70;
+      if (scrollY > top) scrollTo({ top: Math.max(0, top) });
+    }
+  }
+  // the tab a URL asks for: a tab's own hash, or for a reel, the tab it's on
+  function tabFor(hash) {
+    const h = hash.slice(1);
+    if (tabIds.includes(h)) return h;
+    const r = h.startsWith("reel-") && byId[decodeURIComponent(h.slice(5))];
+    if (r) return inPartnerWork(r) && tabIds.includes("partners") ? "partners" : "reels";
+    return null;
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute("href").slice(1);
+    if (!tabIds.includes(id)) return;
+    e.preventDefault();
+    if (location.hash !== "#" + id) history.pushState(null, "", location.pathname + location.search + "#" + id);
+    showTab(id, true);
+  });
+  addEventListener("popstate", () => {
+    if (reelFromHash()) return; // a reel's pop-up opens over the current tab
+    showTab(tabFor(location.hash) || tabIds[0], false);
+  });
+  showTab(tabFor(location.hash) || tabIds[0], false);
+
   const bar = $(".tabs");
   const onScroll = () => bar.classList.toggle("stuck", bar.getBoundingClientRect().top <= 0 && scrollY > 0);
   addEventListener("scroll", onScroll, { passive: true });

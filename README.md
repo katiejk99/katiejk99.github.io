@@ -35,6 +35,11 @@ reel in `baseline`) only choose whether its line in The Short Version shows shar
 or saves. Rates
 stay hidden ("Rates on Request") until `showRates: true`.
 
+**Tabs:** like the main site, the kit shows one section at a time (Overview,
+Audience, Reels, Partners, Rates, Contact), with the tabs pinned to the top of the
+screen on phones. The URL's `#` picks the tab, so links and the back button work.
+Save as PDF still prints every section.
+
 **The Short Version:** the one-screen summary at the top, for people who won't
 scroll to the reels: the 2026 totals, each featured reel's views and its shares or
 saves, the audience, the collabs and how to reach you. It's built from
@@ -52,14 +57,15 @@ press **Copy notes.js** (or **Download notes.js**) and paste it over `docs/media
 
 **Links to send:**
 
-- `katiek.im/media-kit/` – the whole kit
-- `katiek.im/media-kit/#reel-<id>` – opens one reel's stats and notes, e.g. `#reel-apple-park`
+- `katiek.im/media-kit/` – the kit, opening on Overview
+- `katiek.im/media-kit/#audience` – opens that tab (`#reels`, `#partners`, `#work-together` and `#contact` work the same way)
+- `katiek.im/media-kit/#reel-<id>` – opens one reel's stats and notes over its tab, e.g. `#reel-apple-park`
 - `katiek.im/media-kit/?for=Brand%20Name` – "Prepared for Brand Name", and the email button fills in the brand
 - `katiek.im/media-kit/?for=Brand%20Name&pick=<id>,<id>` – those reels first, marked "Picked for You", e.g. `&pick=yutori,korean-food-la`
 
 **Instagram players:** every card in Featured Reels and Partner Work plays its reel
-through Instagram's embed (from each reel's `url`). Players load as you scroll near
-them. If Instagram is blocked, a card keeps its cover, which links to the reel.
+through Instagram's embed (from each reel's `url`). Players load once their tab is
+open and you scroll near them. If Instagram is blocked, a card keeps its cover, which links to the reel.
 Below about 380px, Instagram's player squeezes its header (a long audio name wraps
 to three lines and runs into the video), so on a card narrower than 400px it's laid
 out at 400px and scaled down to fit.
