@@ -89,6 +89,11 @@ img { display: block; max-width: 100%; }
   line-height: 1;
 }
 .logo svg { width: 38px; height: 38px; transition: transform .3s; }
+
+/* the top bar's right end: a short label, then the link to the other page
+   (Media Kit on the main site, Back Home on the media kit) */
+.topbar-end { display: flex; align-items: center; gap: 18px; }
+.top-link { margin-right: 0; padding: 7px 12px; font-size: 12px; white-space: nowrap; }
 .logo:hover svg { transform: rotate(-14deg); }
 
 /* ---------- the notebook ---------- */

@@ -24,6 +24,8 @@
     />
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="kit.css" />
+    <!-- tabs: one section at a time, like the main site (print shows them all) -->
+    <script>document.documentElement.classList.add("js");</script>
     <!-- numbers and reels live in data.js; your notes on each reel live in notes.js -->
     <script src="data.js"></script>
     <script src="notes.js"></script>
@@ -56,7 +58,7 @@
       <div class="topbar-end">
         <span class="mono">Media Kit · Bay Area, CA</span>
         <!-- back to the main site, which links here from its Media Kit tab -->
-        <a class="btn alt home-link" href="../">← Back Home</a>
+        <a class="btn alt top-link" href="../">← Back Home</a>
       </div>
     </header>
 
@@ -74,7 +76,7 @@
 
       <main class="paper">
         <!-- ============ OVERVIEW ============ -->
-        <section id="overview">
+        <section id="tab-overview">
           <div class="hero">
             <figure class="polaroid">
               <span class="tape" aria-hidden="true"></span>
@@ -114,7 +116,7 @@
         </section>
 
         <!-- ============ AUDIENCE ============ -->
-        <section id="audience">
+        <section id="tab-audience">
           <div class="sec-head">
             <h2>Audience</h2>
             <span class="mono">Who Follows @hungy_kt · <span data-as-of></span></span>
@@ -137,7 +139,7 @@
         </section>
 
         <!-- ============ FEATURED REELS ============ -->
-        <section id="reels">
+        <section id="tab-reels">
           <div class="sec-head">
             <h2>Featured Reels</h2>
             <span class="mono">Play Each Reel Here, Then Open Its Stats and Notes</span>
@@ -163,7 +165,7 @@
         </section>
 
         <!-- ============ PARTNER WORK ============ -->
-        <section id="partners">
+        <section id="tab-partners">
           <div class="sec-head">
             <h2>Partner Work</h2>
             <span class="mono">Collabs · <span data-as-of></span></span>
@@ -174,7 +176,7 @@
         </section>
 
         <!-- ============ WORK TOGETHER ============ -->
-        <section id="work-together">
+        <section id="tab-work-together">
           <div class="sec-head">
             <h2>Work Together</h2>
             <span class="mono" data-rates-note></span>
@@ -194,7 +196,7 @@
         </section>
 
         <!-- ============ CONTACT ============ -->
-        <section id="contact" class="contact">
+        <section id="tab-contact" class="contact">
           <h2>Let's Eat</h2>
           <p>Restaurants, cafés and food brands: tell me what's worth the run.</p>
           <p class="contact-btns">

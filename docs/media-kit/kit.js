@@ -26,7 +26,6 @@
   const byId = Object.fromEntries(all.map((r) => [r.id, r]));
   const picks = (params.get("pick") || "").split(",").map((s) => s.trim()).filter((id) => reels.some((r) => r.id === id));
   const editing = params.has("edit");
-  const B = K.baseline || {};
 
   // ---------- small helpers ----------
   // el("p", { class: "x", text: "hi" }, child, child): text is always set as
@@ -108,7 +107,14 @@
   const mailto = `mailto:${K.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   $$("[data-mailto]").forEach((a) => (a.href = mailto));
   $("[data-dm]").href = `https://ig.me/m/${K.instagram}`;
-  $("[data-email-line]").textContent = `${K.email} · @${K.instagram}`;
+  // the profiles, linked: "@hungy_kt on Instagram and Threads"
+  const profiles = [
+    { name: "Instagram", url: `https://www.instagram.com/${K.instagram}/` },
+    K.threads && { name: "Threads", url: `https://www.threads.com/@${K.threads}` },
+  ].filter(Boolean);
+  const profileLink = (p) => el("a", { href: p.url, target: "_blank", rel: "noopener", text: p.name });
+  const profileLinks = () => profiles.flatMap((p, i) => [i ? " and " : "", profileLink(p)]).filter(Boolean);
+  $("[data-email-line]").append(`${K.email} · @${K.instagram} on `, ...profileLinks());
   $$("[data-as-of]").forEach((n) => (n.textContent = asOfText));
 
   // ---------- The Short Version: headline numbers ----------
@@ -117,20 +123,22 @@
   $("[data-method]").textContent =
     `Totals cover every reel I posted in ${Y.label}. ` +
     "Engagement = (likes + comments + shares + saves) ÷ views. " +
-    `A multiple like "8x usual" compares a reel with my median reel from ${B.window}: ` +
-    `${short(B.views)} views, ${B.sharesPer1k} shares and ${B.savesPer1k} saves per 1,000 views, ` +
-    `${secs(B.avgWatch)} average watch, ${pct(B.skip, 0)} skip rate (swiped away in the first 3 seconds) ` +
-    `and ${pct(B.engagement)} engagement. Shares and saves are compared per 1,000 views.`;
+    "Skip rate is the share of views that swiped away in the first 3 seconds.";
   $("[data-footer-method]").textContent = `Stats from Instagram Insights${asOf ? `, as of ${asOf}` : ""}.`;
 
   const tiles = [
-    { label: "Reel Views", value: short(Y.views), sub: `Across ${full(Y.reels)} reels posted in ${Y.label}` },
+    { label: "Reel Views", value: short(Y.views), sub: `Every reel posted in ${Y.label}, added up` },
     { label: "Shares", value: short(Y.shares), sub: "Times a reel was sent to someone" },
     { label: "Saves", value: short(Y.saves), sub: "Times a reel was saved for later" },
     { label: "Likes", value: short(Y.likes), sub: `On ${Y.label} reels` },
     { label: "Reels Over 10K Views", value: full(Y.over10k), sub: `${full(Y.over50k)} over 50K, ${full(Y.over100k)} over 100K` },
-    { label: "Median Reel", value: short(B.views), sub: `Views per reel, ${B.window}` },
+    { label: "Reels Posted", value: full(Y.reels), sub: `In ${Y.label}, more than ${Math.floor(Y.reels / weeksOf(Y))} a week` },
   ];
+  // weeks the year's reels were posted over: all 52, or up to today for the current year
+  function weeksOf(y) {
+    const start = Date.UTC(+y.label, 0, 1), end = Math.min(Date.now(), Date.UTC(+y.label + 1, 0, 1));
+    return Math.max(1, (end - start) / (7 * 864e5));
+  }
   const tile = (t) =>
     el("div", { class: "tile" }, el("span", { class: "mono", text: t.label }), el("b", { class: "value", text: t.value }), el("span", { class: "hint", text: t.sub }));
   $("[data-tiles]").append(...tiles.map(tile));
@@ -275,12 +283,13 @@
     });
     return igScript;
   }
-  // Instagram builds its player for 326px and up. On a narrower card, lay it out
-  // at 326px and scale it down to fit, instead of squeezing its layout.
-  const IG_MIN = 326;
+  // Instagram's player squeezes its header below about 380px: a long audio name
+  // wraps to three lines and runs into the video. So on a card narrower than
+  // 400px, lay the player out at 400px and scale it down to fit.
+  const IG_MIN = 400;
   function fitPlayer(slot) {
     const f = $("iframe", slot);
-    if (!f) return;
+    if (!f || !slot.clientWidth) return; // its tab is hidden; the ResizeObserver refits it when it shows
     const scale = Math.min(1, slot.clientWidth / IG_MIN);
     slot.classList.toggle("scaled", scale < 1);
     slot.style.setProperty("--ig-scale", scale);
@@ -390,23 +399,22 @@
   const sheet = $("[data-sheet]");
   let pushed = false;
 
-  const up = (text) => el("span", { class: "delta up", text: `↑ ${text}` });
   const hint = (text) => el("span", { class: "hint", text });
   const stat = (label, value, extra) =>
     el("div", { class: "rstat" }, el("span", { class: "mono", text: label }), el("b", { text: value }), extra || null);
 
   function statGrid(r) {
     const s = r.stats;
-    const v = r.vs || {};
+    // raw numbers only, no comparisons with other reels
     const cells = [
-      stat("Views", full(s.views), v.views ? up(`${v.views}x median reel`) : hint(`Median reel ${short(B.views)}`)),
+      stat("Views", full(s.views)),
       stat("Accounts Reached", full(s.reach)),
-      stat("Shares", full(s.shares), v.shares ? up(`${v.shares}x usual`) : null),
-      stat("Saves", full(s.saves), v.saves ? up(`${v.saves}x usual`) : null),
+      stat("Shares", full(s.shares), hint("Sent to someone")),
+      stat("Saves", full(s.saves), hint("Saved for later")),
       stat("Likes", full(s.likes), hint(`${full(s.comments)} ${s.comments === 1 ? "comment" : "comments"}`)),
-      stat("Engagement", pct(er(r)), v.engagement ? up(`${v.engagement}x usual`) : hint(`Usual ${pct(B.engagement)}`)),
-      s.skip != null ? stat("Skip Rate", pct(s.skip, 0), hint(`Usual ${pct(B.skip, 0)}`)) : null,
-      s.avgWatch != null ? stat("Avg Watch", secs(s.avgWatch), v.avgWatch ? up(`${v.avgWatch}x usual`) : hint(`Usual ${secs(B.avgWatch)}`)) : null,
+      stat("Engagement", pct(er(r))),
+      s.skip != null ? stat("Skip Rate", pct(s.skip, 0), hint("Swiped away in 3s")) : null,
+      s.avgWatch != null ? stat("Avg Watch", secs(s.avgWatch)) : null,
     ];
     if (r.redemptions != null) cells.unshift(stat("Code Redemptions", full(r.redemptions)));
     return el("div", { class: "rstats" }, cells);
@@ -549,7 +557,7 @@
     if (pushed) {
       pushed = false;
       history.back();
-    } else history.replaceState(history.state, "", location.pathname + location.search);
+    } else history.replaceState(history.state, "", location.pathname + location.search + (tab && tab !== tabIds[0] ? "#" + tab : ""));
   });
   $("[data-close]").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => e.target === dlg && dlg.close()); // click outside the sheet
@@ -579,18 +587,17 @@
 
   // ---------- Partner Work ----------
   function leadLine(r) {
-    const v = r.vs || {};
     if (r.redemptions != null) return `${full(r.redemptions)} code redemptions`;
-    if (r.lead === "engagement") return `${pct(er(r))} engagement` + (v.engagement ? ` · ${v.engagement}x my usual` : "");
-    if (r.lead === "shares") return `${short(r.stats.shares)} shares` + (v.shares ? ` · ${v.shares}x my usual rate` : "");
-    return `${short(r.stats.views)} views` + (v.views ? ` · ${v.views}x my median reel` : "");
+    if (r.lead === "engagement") return `${pct(er(r))} engagement · ${short(r.stats.views)} views`;
+    if (r.lead === "shares") return `${short(r.stats.shares)} shares · ${short(r.stats.views)} views`;
+    return `${short(r.stats.views)} views · ${short(r.stats.likes)} likes`;
   }
   // every collab, newest first: featured reels made with a brand, then the partner work
   const collabs = [...reels.filter((r) => r.partner), ...partnerWork].sort(sorters.newest);
   const also = K.alsoWorkedWith || [];
   const snack = K.snackpass?.url ? K.snackpass : null;
   if (!collabs.length && !also.length && !snack) {
-    $("#partners").remove();
+    $("#tab-partners").remove();
     $('.tabs a[href="#partners"]').remove();
   } else {
     collabs.forEach((r) => partnerCards.set(r.id, card(r, true)));
@@ -611,14 +618,13 @@
   }
 
   // ---------- The Short Version: best reels, audience, collabs in one screen ----------
-  const VS_LABEL = { shares: "shares", saves: "saves", avgWatch: "watch time", engagement: "engagement" };
-  // a reel in one line: its views and its biggest multiple, e.g. "147K views · shares at 28x my usual"
+  // a reel in one line, raw numbers only: its views and whichever of shares or
+  // saves stood out more, e.g. "147K views · 6.5K shares" or "18.4K views · 343 saves"
   function headline(r) {
-    const best = Object.entries(r.vs || {})
-      .filter(([k]) => k in VS_LABEL)
-      .sort((a, b) => b[1] - a[1])[0];
-    const views = r.series ? `${short(seriesViews(r))} views across ${r.series.length} reels` : `${short(r.stats.views)} views`;
-    return [views, best && `${VS_LABEL[best[0]]} at ${best[1]}x my usual`].filter(Boolean).join(" · ");
+    if (r.series) return `${short(seriesViews(r))} views across ${r.series.length} reels`;
+    const v = r.vs || {};
+    const pick = (v.saves || 0) > (v.shares || 0) ? "saves" : "shares";
+    return `${short(r.stats.views)} views · ${short(r.stats[pick])} ${pick}`;
   }
   const item = (name, text, href, external) => {
     const kids = [el("b", { text: name }), el("span", { text })];
@@ -631,7 +637,7 @@
     {
       title: "Best Reels",
       items: [...reels].sort(sorters.featured).map((r) => item(r.title, [headline(r), r.partner && r.deal].filter(Boolean).join(" · "), `#reel-${r.id}`)),
-      more: ["#reels", "Every Reel, With Stats ↓"],
+      more: ["#reels", "Every Reel, With Stats →"],
     },
     {
       title: "Audience",
@@ -641,15 +647,15 @@
         topAge && item(pct(share(topAge[1]), 0), `aged ${topAge[0]}`),
         topCountry && item(pct(share(topCountry[1]), 0), inCountry(topCountry[0])),
       ].filter(Boolean),
-      more: ["#audience", "Full Breakdown ↓"],
+      more: ["#audience", "Full Breakdown →"],
     },
     {
       title: "Collabs",
       items: [
+        // the Snackpass media kit link sits once, under Partner Work
         ...collabs.map((r) => item(r.partner, [r.deal, r.via && `via ${r.via}`, r.code && `code ${r.code}`].filter(Boolean).join(" · "), `#reel-${r.id}`)),
-        snack && item(`${snack.label || "Snackpass Media Kit"}\u00a0↗`, "More collabs through the Snackpass app", snack.url, true),
-      ].filter(Boolean),
-      more: ["#partners", "Partner Work ↓"],
+      ],
+      more: ["#partners", "Partner Work →"],
     },
   ].filter((c) => c.items.length);
   $("[data-brief]").append(
@@ -659,7 +665,7 @@
         { class: "brief-col" },
         el("p", { class: "mono", text: c.title }),
         el("ul", {}, c.items),
-        $(c.more[0]) ? el("a", { class: "more", href: c.more[0], text: c.more[1] }) : null
+        $("#tab-" + c.more[0].slice(1)) ? el("a", { class: "more", href: c.more[0], text: c.more[1] }) : null
       )
     )
   );
@@ -667,8 +673,8 @@
     el("span", { class: "mono", text: "Work With Me" }),
     " ",
     el("a", { href: mailto, text: K.email }),
-    " · ",
-    el("a", { href: `https://www.instagram.com/${K.instagram}/`, target: "_blank", rel: "noopener", text: `@${K.instagram}` })
+    ` · @${K.instagram} on `,
+    ...profileLinks()
   );
 
   // ---------- Work Together ----------
@@ -694,16 +700,8 @@
   // ---------- print: every reel's stats and notes, since pop-ups don't print ----------
   function printReel(r) {
     const s = r.stats;
-    const v = r.vs || {};
     const note = el("div", { class: "note-body" });
     note.innerHTML = noteHTML(noteOf(r.id));
-    const multiples = [
-      v.views && `${v.views}x views`,
-      v.shares && `${v.shares}x shares`,
-      v.saves && `${v.saves}x saves`,
-      v.avgWatch && `${v.avgWatch}x watch time`,
-      v.engagement && `${v.engagement}x engagement`,
-    ].filter(Boolean);
     const series = r.series && r.series.reduce((sum, ep) => sum + ep.views, 0);
     return el(
       "article",
@@ -718,7 +716,6 @@
           (s.skip != null ? ` · ${pct(s.skip, 0)} skip rate` : "") +
           (r.redemptions != null ? ` · ${full(r.redemptions)} code redemptions` : ""),
       }),
-      multiples.length ? el("p", { class: "res", text: `Vs my median reel: ${multiples.join(", ")}` }) : null,
       series ? el("p", { class: "res", text: `Whole series: ${r.series.length} reels, ${full(series)} views` }) : null,
       note,
       ...(r.results || []).map((x) => el("p", { class: "res", text: `${x.source === "partner" ? "Partner reported" : "Observed"}: ${x.text}` }))
@@ -773,25 +770,55 @@
   });
   document.addEventListener("scroll", () => (tip.hidden = true), { passive: true });
 
-  // ---------- section tabs follow the scroll ----------
+  // ---------- tabs: one section at a time, like the main site ----------
+  // The URL hash picks the tab (#audience, #reels, ...), so links, the back
+  // button and bookmarks all work. Sections are named "tab-..." so a hash never
+  // makes the browser jump past the header. A reel's link (#reel-...) opens its
+  // pop-up over whichever tab is showing.
   const tabs = $$(".tabs a");
-  const spy = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        tabs.forEach((t) => {
-          const on = t.getAttribute("href") === "#" + en.target.id;
-          t.classList.toggle("on", on);
-          if (on) {
-            t.setAttribute("aria-current", "true");
-            t.parentElement.scrollTo({ left: Math.max(0, t.offsetLeft - 24) });
-          } else t.removeAttribute("aria-current");
-        });
-      });
-    },
-    { rootMargin: "-35% 0px -60% 0px" }
-  );
-  $$(".paper > section").forEach((s) => spy.observe(s));
+  const sections = $$(".paper > section");
+  const tabIds = sections.map((s) => s.id.replace("tab-", ""));
+  let tab = null;
+  function showTab(id, scroll) {
+    if (!tabIds.includes(id)) id = tabIds[0];
+    tab = id;
+    sections.forEach((s) => s.classList.toggle("active", s.id === "tab-" + id));
+    tabs.forEach((t) => {
+      const on = t.getAttribute("href") === "#" + id;
+      t.classList.toggle("on", on);
+      if (on) {
+        t.setAttribute("aria-current", "page");
+        t.parentElement.scrollTo({ left: Math.max(0, t.offsetLeft - 24) });
+      } else t.removeAttribute("aria-current");
+    });
+    if (scroll) {
+      const top = $(".book").getBoundingClientRect().top + scrollY - 70;
+      if (scrollY > top) scrollTo({ top: Math.max(0, top) });
+    }
+  }
+  // the tab a URL asks for: a tab's own hash, or for a reel, the tab it's on
+  function tabFor(hash) {
+    const h = hash.slice(1);
+    if (tabIds.includes(h)) return h;
+    const r = h.startsWith("reel-") && byId[decodeURIComponent(h.slice(5))];
+    if (r) return inPartnerWork(r) && tabIds.includes("partners") ? "partners" : "reels";
+    return null;
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute("href").slice(1);
+    if (!tabIds.includes(id)) return;
+    e.preventDefault();
+    if (location.hash !== "#" + id) history.pushState(null, "", location.pathname + location.search + "#" + id);
+    showTab(id, true);
+  });
+  addEventListener("popstate", () => {
+    if (reelFromHash()) return; // a reel's pop-up opens over the current tab
+    showTab(tabFor(location.hash) || tabIds[0], false);
+  });
+  showTab(tabFor(location.hash) || tabIds[0], false);
+
   const bar = $(".tabs");
   const onScroll = () => bar.classList.toggle("stuck", bar.getBoundingClientRect().top <= 0 && scrollY > 0);
   addEventListener("scroll", onScroll, { passive: true });

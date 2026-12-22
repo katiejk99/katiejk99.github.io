@@ -21,6 +21,7 @@ window.MEDIA_KIT = {
   asOf: "2026-12-21", // the day these numbers were pulled; shown as "As of Dec 2026"
   email: "hungy.ktkim@gmail.com", // content-creation inbox
   instagram: "hungy_kt",
+  threads: "hungy_kt", // linked next to Instagram; leave blank to hide
 
   // ---------- The Short Version: every reel posted in 2026 ----------
   year: {
@@ -35,7 +36,9 @@ window.MEDIA_KIT = {
     over100k: 2,
   },
 
-  // the median reel from Jun to Dec 2026; every "vs" multiple is against this
+  // the median reel from Jun to Dec 2026, which every "vs" multiple was worked
+  // out against. Neither is shown on the page (raw numbers only); vs only picks
+  // whether a reel's line in The Short Version shows its shares or its saves
   baseline: {
     window: "Jun to Dec 2026",
     views: 2900,
@@ -95,8 +98,7 @@ window.MEDIA_KIT = {
   // stats:     avgWatch is in seconds, skip is the % of views that swiped
   //            away in the first 3 seconds
   // vs:        multiples against the baseline above (views, shares, saves,
-  //            avgWatch, engagement); leave one out to show the usual
-  //            value instead
+  //            avgWatch, engagement); not shown, see baseline
   // statsNote: replaces "Stats as of Dec 2026" above the reel's numbers
   // tag:       an extra label for an organic reel, e.g. "Side Quest"
   // partner:   for a collab, the brand; it then also gets a Partner Work card
