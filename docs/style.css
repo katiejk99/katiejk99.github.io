@@ -244,8 +244,12 @@ h1 {
 section { padding: 44px 0 10px; border-top: 1.5px dashed color-mix(in srgb, var(--ink) 55%, transparent); }
 section:first-child { border-top: 0; padding-top: 0; }
 
-/* with JS on, only the active tab's panel shows */
-.js section { display: none; border-top: 0; padding: 0; min-height: 560px; }
+/* with JS on, only the active tab's panel shows. The page is as tall as that
+   panel, so a short tab like Contact has no empty paper below it. On desktop
+   it's at least as tall as the side tabs (--tabs-h, set by the page's script),
+   so they never hang below the page; phones put the tabs above it instead */
+.js section { display: none; border-top: 0; padding: 0; }
+.js .paper { min-height: var(--tabs-h, 0px); }
 .js section.active { display: block; animation: flip .3s ease; }
 @keyframes flip { from { opacity: 0; transform: translateY(6px); } }
 
