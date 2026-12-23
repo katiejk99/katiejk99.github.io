@@ -478,6 +478,19 @@
       const onScroll = () => bar.classList.toggle("stuck", bar.getBoundingClientRect().top <= 0 && window.scrollY > 0);
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
+
+      // Desktop: make the page just tall enough for the side tabs (phones put
+      // them above the page, so there it's only as tall as the tab's content).
+      const nav = bar.querySelector("nav");
+      const paper = document.querySelector(".paper");
+      const fitPaper = () => {
+        const side = getComputedStyle(nav).flexDirection === "column";
+        // the tabs are pinned while you scroll, so measure from where they start
+        const top = bar.offsetTop + parseFloat(getComputedStyle(nav).marginTop);
+        const need = top + nav.offsetHeight - paper.offsetTop + 18;
+        paper.style.setProperty("--tabs-h", side ? need + "px" : "0px");
+      };
+      new ResizeObserver(fitPaper).observe(nav);
     </script>
   </body>
 </html>

@@ -824,6 +824,19 @@
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  // Desktop: make the page just tall enough for the side tabs (phones put
+  // them above the page, so there it's only as tall as the tab's content).
+  const tabNav = bar.querySelector("nav");
+  const paper = $(".paper");
+  const fitPaper = () => {
+    const side = getComputedStyle(tabNav).flexDirection === "column";
+    // the tabs are pinned while you scroll, so measure from where they start
+    const top = bar.offsetTop + parseFloat(getComputedStyle(tabNav).marginTop);
+    const need = top + tabNav.offsetHeight - paper.offsetTop + 18;
+    paper.style.setProperty("--tabs-h", side ? need + "px" : "0px");
+  };
+  new ResizeObserver(fitPaper).observe(tabNav);
+
   // ---------- edit mode: write notes, then export notes.js ----------
   function saveNote(id, box, redraw) {
     drafts[id] = toMarkup(box);
