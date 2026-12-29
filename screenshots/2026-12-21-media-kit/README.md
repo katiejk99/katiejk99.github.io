@@ -1,7 +1,9 @@
 # Media kit: research and renders (2026-12-21)
 
-`docs/media-kit/` with the handoff doc's six featured reels, two partner reels and
-the Instagram Insights numbers as of Dec 2026 (pulled through Windsor.ai). Each
+`docs/media-kit/` with the handoff doc's six featured reels, the partner work (Q
+Specialty Coffee's two reels share one card) and the Instagram Insights numbers
+pulled through Windsor.ai on Dec 29, 2026. The page now refreshes those numbers
+daily, so the live page can show newer ones than these renders. Each
 card plays its reel through Instagram's embed. Instagram was blocked in the browser
 these were rendered in, so the cards show what they show before a player loads: the
 reel's thumbnail with its view count, linking to the reel. The kit shows one tab at
@@ -22,6 +24,7 @@ a time, so the full-page shots are the Overview tab.
 | `9-phone-full.png` | The Overview tab on a phone (390 wide, 1x), with the tabs above it |
 | `10-phone-reel-stats.png`, `11-phone-reel-notes.png` | The Apple Park series pop-up on a phone: stats, note, the six episodes |
 | `12-save-as-pdf-pages.png` | The Letter pages "Save as PDF" produces. Page 1 is The Short Version on its own; players don't print, so reels print as the detailed lists |
+| `13-desktop-partners.png` | The Partners tab: Q Specialty Coffee's two reels on one card, with their views added up |
 
 ## What media kit platforms offer, and what this page takes from them
 
@@ -31,13 +34,13 @@ IQFluence, ChowNow). Feature claims come mostly from the vendors' own pages.
 
 | Platforms offer | Where | Here |
 |---|---|---|
-| Stats pulled live from Instagram, with a reporting window | Beacons, Later (last 90 days), Mysocial, CreatorsJet (daily) | A static site can't call Instagram, so numbers live in `data.js`, pulled through Windsor.ai, and every figure is dated "As of Dec 2026" |
+| Stats pulled live from Instagram, with a reporting window | Beacons, Later (last 90 days), Mysocial, CreatorsJet (daily) | A static site can't call Instagram, so a daily scheduled task pulls the numbers through Windsor.ai into `stats.js`, and every figure is dated "As of Dec 2026" |
 | Featured / top posts, hand-ordered | Later (drag to reorder; top posts pulled in) | Featured Reels in your order, with sort by views, saves, shares, engagement or date |
 | Per-post results and mini case studies | Guides: objective, approach, outcome per collaboration | A pop-up per reel: 8 raw stats, plus the highlighted note and results |
 | Separating what you saw from what the brand reported | Brand-side guides | Results are labeled "Observed" or "Partner Reported" |
 | Stating how engagement is calculated | Brand-side guides (formulas differ) | The engagement formula (per view) and skip rate are spelled out under The Short Version |
 | Saves and shares over likes | Most 2026 guides | Saves and shares get their own tiles, and lead each reel's line |
-| Audience: age, gender, top cities and countries | Beacons, Later | Audience charts, with the Bay Area share up front. IQFluence says restaurant campaigns look for 70%+ local followers; this account is at least 26%, so the page leads with reel reach instead |
+| Audience: age, gender, top cities and countries | Beacons, Later | Audience charts, with the Bay Area share up front. IQFluence says restaurant campaigns look for 70%+ local followers; this account is at least 28%, so the page leads with reel reach instead |
 | Reach beyond followers | Brand-side guides | Accounts reached on every reel, next to a follower count far below it |
 | Past partnerships | Passionfroot (Previous Partnerships section) | A Partner Work section, apart from the featured reels; each card opens its reel |
 | Optional rate card / packages | Beacons (optional), Passionfroot, CreatorsJet | Packages with rates hidden by default; add-ons for usage rights and raw footage |

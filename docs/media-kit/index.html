@@ -26,8 +26,10 @@
     <link rel="stylesheet" href="kit.css" />
     <!-- tabs: one section at a time, like the main site (print shows them all) -->
     <script>document.documentElement.classList.add("js");</script>
-    <!-- numbers and reels live in data.js; your notes on each reel live in notes.js -->
+    <!-- reels and words live in data.js, their numbers in stats.js (rewritten by
+         each refresh, see tools/media-kit-refresh.md), your notes in notes.js -->
     <script src="data.js"></script>
+    <script src="stats.js"></script>
     <script src="notes.js"></script>
   </head>
 
@@ -95,7 +97,7 @@
               </div>
               <ul class="creds">
                 <li><b>#800 on Beli</b> for places been, #42 for comments</li>
-                <li><b>16 reels over 10K views</b> in 2026, 2 over 100K</li>
+                <li data-creds-reels><b>Reels over 10K views</b> in 2026</li>
               </ul>
               <p class="cta">
                 <a class="btn" data-mailto href="#contact">Work With Me</a>

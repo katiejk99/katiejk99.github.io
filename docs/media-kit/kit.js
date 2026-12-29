@@ -1,5 +1,5 @@
 // =============================================================
-// @hungy_kt media kit: renders the page from data.js and notes.js.
+// @hungy_kt media kit: renders the page from data.js, stats.js and notes.js.
 //
 // Links you can send:
 //   /media-kit/                         the whole kit
@@ -20,8 +20,42 @@
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
   const params = new URLSearchParams(location.search);
   const brand = (params.get("for") || "").trim().slice(0, 60);
-  const reels = K.reels || [];
-  const partnerWork = K.partnerWork || [];
+  // ---------- numbers: stats.js, pulled from Instagram, onto the reels in data.js ----------
+  // A reel is matched to its stats by the shortcode in its url (or its shortcode
+  // field, for a trial reel that has no link yet). One with no stats yet is left
+  // out until the next refresh pulls them.
+  const S = window.MEDIA_KIT_STATS || {};
+  const codeOf = (r) => r.shortcode || (r.url || "").match(/instagram\.com\/(?:reel|p)\/([A-Za-z0-9_-]+)/)?.[1];
+  const statsOf = (r) => (S.reels || {})[codeOf(r)];
+  const ADDS_UP = ["views", "likes", "comments", "saves", "shares"];
+  function withStats(r) {
+    if (r.videos) {
+      // a brand with more than one reel: its numbers are theirs added up
+      for (const v of r.videos) if (!(v.stats = statsOf(v))) return skip(r, v.url);
+      r.stats = Object.fromEntries(ADDS_UP.map((k) => [k, r.videos.reduce((n, v) => n + v.stats[k], 0)]));
+      Object.assign(r.stats, { reach: null, avgWatch: null, skip: null }); // unique accounts and averages don't add up
+      const dates = r.videos.map((v) => v.stats.posted).sort();
+      [r.posted, r.latest] = [dates[0], dates[dates.length - 1]];
+      r.cover ||= r.videos[0].cover;
+      return true;
+    }
+    const s = statsOf(r);
+    if (!s) return skip(r, r.url || "no link");
+    const { posted, ...nums } = s;
+    Object.assign(r, { stats: nums, posted, latest: posted });
+    for (const ep of r.series || []) {
+      const e = statsOf(ep);
+      if (!e) return skip(r, ep.url);
+      Object.assign(ep, { posted: e.posted, views: e.views, avgWatch: e.avgWatch });
+    }
+    return true;
+  }
+  function skip(r, which) {
+    console.warn(`media kit: no stats yet for ${r.id} (${which}); it shows after the next refresh`);
+    return false;
+  }
+  const reels = (K.reels || []).filter(withStats);
+  const partnerWork = (K.partnerWork || []).filter(withStats);
   const all = [...reels, ...partnerWork];
   const byId = Object.fromEntries(all.map((r) => [r.id, r]));
   const picks = (params.get("pick") || "").split(",").map((s) => s.trim()).filter((id) => reels.some((r) => r.id === id));
@@ -62,7 +96,7 @@
   const er = (r) => (interactions(r.stats) / r.stats.views) * 100; // engagement per view
   const COLORS = ["var(--peach)", "var(--yellow)", "var(--mint)", "var(--sky)"];
   const TILTS = [-1.2, 0.9, -0.6, 1.1, -0.9, 0.7];
-  const asOf = K.asOf ? month(K.asOf) : "";
+  const asOf = S.pulledAt ? month(S.pulledAt) : "";
   const asOfText = asOf ? `As of ${asOf}` : "";
 
   // ---------- notes: ==highlight==, **bold**, blank line = new paragraph ----------
@@ -86,6 +120,24 @@
     s.trim()
       ? s.trim().split(/\n\s*\n/).map((p) => `<p>${inline(p.trim())}</p>`).join("")
       : "";
+  // numbers in a note stay current: {views} {shares} {saves} {likes} {comments}
+  // {reach} and {watch} (average seconds) are the reel's latest stats, and
+  // {seriesViews} {seriesWatchMin} {seriesWatchMax} cover all of a series' reels.
+  // Edit mode shows them as written, so they survive Copy notes.js.
+  function withNumbers(text, r) {
+    const s = r?.stats;
+    if (!s || !text.includes("{")) return text;
+    const eps = r.series || (r.videos || []).map((v) => v.stats);
+    const watches = eps.map((e) => e.avgWatch).filter((x) => x != null);
+    const counts = { views: s.views, shares: s.shares, saves: s.saves, likes: s.likes, comments: s.comments, reach: s.reach };
+    if (eps.length) counts.seriesViews = eps.reduce((n, e) => n + e.views, 0);
+    const seconds = { watch: s.avgWatch };
+    if (watches.length) Object.assign(seconds, { seriesWatchMin: Math.min(...watches), seriesWatchMax: Math.max(...watches) });
+    return text.replace(/\{(\w+)\}/g, (m, k) =>
+      counts[k] != null ? short(counts[k]) : seconds[k] != null ? String(Math.floor(seconds[k])) : m
+    );
+  }
+  const noteFor = (r) => withNumbers(noteOf(r.id), r);
   // the line shown on a reel's card: the first highlight, else the first sentence
   function pullQuote(s) {
     const m = s.match(/==([\s\S]+?)==/);
@@ -118,7 +170,11 @@
   $$("[data-as-of]").forEach((n) => (n.textContent = asOfText));
 
   // ---------- The Short Version: headline numbers ----------
-  const Y = K.year || {};
+  const Y = S.year || {};
+  $("[data-creds-reels]")?.replaceChildren(
+    el("b", { text: `${full(Y.over10k)} reels over 10K views` }),
+    ` in ${Y.label}, ${full(Y.over100k)} over 100K`
+  );
   $("[data-period]").textContent = [`${Y.label} Reels`, asOfText].filter(Boolean).join(" · ");
   $("[data-method]").textContent =
     `Totals cover every reel I posted in ${Y.label}. ` +
@@ -144,7 +200,7 @@
   $("[data-tiles]").append(...tiles.map(tile));
 
   // ---------- Audience ----------
-  const aud = K.audience || {};
+  const aud = S.audience || {};
   const share = (v) => (v / (aud.total || 1)) * 100;
   // ranked bars: one hue, square at the baseline, rounded at the data end,
   // the figure at the end of every row
@@ -311,11 +367,10 @@
       entries.forEach((en) => {
         if (!en.isIntersecting) return;
         nearScreen.unobserve(en.target);
-        const r = byId[en.target.dataset.reel];
         playerAdded.observe(en.target, { childList: true });
         // embed.js swaps this blockquote for the player; the cover inside stays if it can't
         en.target.replaceChildren(
-          el("blockquote", { class: "instagram-media", "data-instgrm-permalink": r.url, "data-instgrm-version": "14" }, ...en.target.childNodes)
+          el("blockquote", { class: "instagram-media", "data-instgrm-permalink": en.target.dataset.url, "data-instgrm-version": "14" }, ...en.target.childNodes)
         );
         loadInstagram()
           .then(() => window.instgrm?.Embeds.process())
@@ -323,17 +378,19 @@
       }),
     { rootMargin: "800px 0px" }
   );
-  function player(r) {
-    const fallback = r.url
+  // owner: the card's reel, when src is one of its videos
+  function player(src, owner = src) {
+    const title = owner === src ? src.title : `${owner.title}: ${src.title}`;
+    const fallback = src.url
       ? el(
           "a",
-          { class: "ig-fallback", href: r.url, target: "_blank", rel: "noopener", "aria-label": `Watch ${r.title} on Instagram` },
-          cover(r, colorOf(r)),
+          { class: "ig-fallback", href: src.url, target: "_blank", rel: "noopener", "aria-label": `Watch ${title} on Instagram` },
+          cover(src, colorOf(owner)),
           el("span", { class: "ig-watch", text: "Watch on Instagram ↗" })
         )
-      : el("div", { class: "no-player" }, cover(r, colorOf(r)), el("span", { class: "ig-watch no-link", text: "Instagram Link Coming Soon" }));
-    const slot = el("div", { class: "player", "data-reel": r.id }, fallback);
-    if (r.url) nearScreen.observe(slot);
+      : el("div", { class: "no-player" }, cover(src, colorOf(owner)), el("span", { class: "ig-watch no-link", text: "Instagram Link Coming Soon" }));
+    const slot = el("div", { class: "player", "data-reel": owner.id, "data-url": src.url || "" }, fallback);
+    if (src.url) nearScreen.observe(slot);
     return slot;
   }
   // the numbers under a featured reel's player
@@ -344,7 +401,7 @@
   }
   // partner: true for the Partner Work cards, which lead with the brand
   function caption(r, partner) {
-    const q = pullQuote(noteOf(r.id));
+    const q = pullQuote(noteFor(r));
     const name = partner ? r.partner : r.title;
     return [
       el("span", { class: "mono card-kind", text: [!partner && picks.includes(r.id) && "Picked for You", ...kindOf(r)].filter(Boolean).join(" · ") }),
@@ -362,7 +419,11 @@
     ].filter(Boolean);
   }
   function card(r, partner) {
-    return el("article", { class: "reel", "data-card": r.id }, player(r), el("div", { class: "cap" }, caption(r, partner)));
+    // a brand with more than one reel gets a card across the row, its reels side by side
+    const media = r.videos
+      ? el("div", { class: "players" }, r.videos.map((v) => el("div", { class: "video" }, el("span", { class: "mono video-title", text: v.title }), player(v, r))))
+      : player(r);
+    return el("article", { class: r.videos ? "reel multi" : "reel", "data-card": r.id }, media, el("div", { class: "cap" }, caption(r, partner)));
   }
   // Moving a player in the page can reload it, so cards are built once and only
   // moved when the order changes (moveBefore keeps the player playing where supported).
@@ -399,7 +460,22 @@
   const sheet = $("[data-sheet]");
   let pushed = false;
 
+  // "Stats as of Dec 2026", "Early Stats · As of Dec 2026" for a reel under a week
+  // old, or the reel's own statsNote, e.g. "The Finale's Stats · As of Dec 2026"
+  const pulled = S.pulledAt ? Date.parse(S.pulledAt) : 0;
+  const isEarly = (r) => pulled && r.latest && pulled - Date.parse(r.latest) < 7 * 864e5;
+  function statsLabel(r) {
+    const n = r.videos?.length;
+    const which = n ? ` for ${n === 2 ? "Both" : `All ${n}`} Reels, Added Up` : "";
+    const name = r.statsNote || (isEarly(r) ? "Early Stats" : n ? "Stats" : "");
+    return name ? `${name}${which} · As of ${asOf}` : `Stats as of ${asOf}`;
+  }
   const hint = (text) => el("span", { class: "hint", text });
+  // a collab's reels: "Dec 23 and Dec 27, 2026", or "Dec 2 to Dec 27, 2026" for more
+  const postedDays = (r) =>
+    r.latest && r.latest !== r.posted
+      ? `${when(r.posted, { month: "short", day: "numeric" })} ${r.videos?.length > 2 ? "to" : "and"} ${day(r.latest)}`
+      : day(r.posted);
   const stat = (label, value, extra) =>
     el("div", { class: "rstat" }, el("span", { class: "mono", text: label }), el("b", { text: value }), extra || null);
 
@@ -408,7 +484,7 @@
     // raw numbers only, no comparisons with other reels
     const cells = [
       stat("Views", full(s.views)),
-      stat("Accounts Reached", full(s.reach)),
+      s.reach != null ? stat("Accounts Reached", full(s.reach)) : null,
       stat("Shares", full(s.shares), hint("Sent to someone")),
       stat("Saves", full(s.saves), hint("Saved for later")),
       stat("Likes", full(s.likes), hint(`${full(s.comments)} ${s.comments === 1 ? "comment" : "comments"}`)),
@@ -420,23 +496,32 @@
     return el("div", { class: "rstats" }, cells);
   }
 
+  // a series' reels, or a collab's: each one's date, views and watch time
   function seriesList(r) {
-    if (!r.series?.length) return null;
-    const total = seriesViews(r);
+    const eps = r.series || r.videos?.map((v) => ({ title: v.title, url: v.url, ...v.stats }));
+    if (!eps?.length) return null;
+    const total = eps.reduce((n, ep) => n + ep.views, 0);
+    const head = r.series ? `The Series · ${eps.length} Reels` : eps.length === 2 ? "Both Reels" : `The ${eps.length} Reels`;
     return el(
       "div",
       { class: "series" },
-      el("p", { class: "mono", text: `The Series · ${r.series.length} Reels · ${full(total)} Views` }),
+      el("p", { class: "mono", text: `${head} · ${full(total)} Views` }),
       el(
         "ol",
         {},
-        r.series.map((ep) =>
+        eps.map((ep) =>
           el(
             "li",
             {},
             el("span", { text: when(ep.posted, { month: "short", day: "numeric" }) }),
-            el("span", { class: "ep-stats", text: `${full(ep.views)} views · ${secs(ep.avgWatch)} watch` }),
-            el("a", { href: ep.url, target: "_blank", rel: "noopener", text: "Watch ↗", "aria-label": `Watch the ${day(ep.posted)} reel, ${full(ep.views)} views, on Instagram` })
+            el("span", { class: "ep-stats", text: [ep.title, `${full(ep.views)} views`, ep.avgWatch != null && `${secs(ep.avgWatch)} watch`].filter(Boolean).join(" · ") }),
+            el("a", {
+              href: ep.url,
+              target: "_blank",
+              rel: "noopener",
+              text: "Watch ↗",
+              "aria-label": `Watch ${ep.title || `the ${day(ep.posted)} reel`}, ${full(ep.views)} views, on Instagram`,
+            })
           )
         )
       )
@@ -447,7 +532,7 @@
     const text = noteOf(r.id);
     if (!text && !editing) return null;
     const box = el("div", { class: "note-body", "data-placeholder": "Write a note about this reel…" });
-    box.innerHTML = noteHTML(text);
+    box.innerHTML = noteHTML(editing ? text : withNumbers(text, r)); // edit mode keeps {views} and the like as written
     const card = el("div", { class: "sticky note-card", style: "--r: -.6deg" }, el("span", { class: "mono", text: "Katie's Note" }));
     if (editing) {
       box.contentEditable = "true";
@@ -476,7 +561,10 @@
 
   // "Creator Collab · Via Snackpass Creators Program", or "Organic · Side Quest · Series · 6 Reels"
   const kindOf = (r) =>
-    (r.partner ? [r.deal || "Collab", r.via && `Via ${r.via}`] : ["Organic", r.tag, r.series && `Series · ${r.series.length} Reels`]).filter(Boolean);
+    (r.partner
+      ? [r.deal || "Collab", r.via && `Via ${r.via}`, r.videos && `${r.videos.length} Reels`]
+      : ["Organic", r.tag, r.series && `Series · ${r.series.length} Reels`]
+    ).filter(Boolean);
   // prev / next walk through the reel's own group: the grid as shown, or the partner work
   const groupOf = (r) =>
     inPartnerWork(r) ? partnerWork : visible().some((x) => x.id === r.id) ? visible() : [...reels].sort(sorters.featured);
@@ -484,7 +572,7 @@
   function renderSheet(r) {
     const list = groupOf(r);
     const at = list.findIndex((x) => x.id === r.id);
-    const posted = r.posted && `${r.series ? "Finale posted" : "Posted"} ${day(r.posted)}`;
+    const posted = r.videos ? `Posted ${postedDays(r)}` : r.posted && `${r.series ? "Finale posted" : "Posted"} ${day(r.posted)}`;
     const meta = [...where(r), posted, r.code && `Code ${r.code}`].filter(Boolean).join(" · ");
 
     // the thumbnail opens the reel too; the button below is the one keyboards and screen readers use
@@ -495,7 +583,7 @@
       r.url ? el("a", { class: "sheet-cover", href: r.url, target: "_blank", rel: "noopener", tabindex: "-1", "aria-hidden": "true" }, pic) : pic
     );
     if (r.url) media.append(el("a", { class: "btn", href: r.url, target: "_blank", rel: "noopener", text: "Watch on Instagram ↗" }));
-    else media.append(el("p", { class: "mono no-link", text: "Instagram Link Coming Soon" }));
+    else if (!r.videos) media.append(el("p", { class: "mono no-link", text: "Instagram Link Coming Soon" })); // a collab's reels each link below
 
     const results = (r.results || []).filter((x) => x.text);
     const info = el(
@@ -504,7 +592,7 @@
       el("p", { class: "mono kicker", text: kindOf(r).join(" · ") }),
       el("h3", { class: "sheet-title", id: "sheet-title", text: r.title }),
       el("p", { class: "meta", text: meta }),
-      el("p", { class: "mono stats-note", text: r.statsNote || `Stats as of ${asOf}` }),
+      el("p", { class: "mono stats-note", text: statsLabel(r) }),
       statGrid(r),
       noteCard(r),
       seriesList(r),
@@ -587,10 +675,11 @@
 
   // ---------- Partner Work ----------
   function leadLine(r) {
+    const views = `${short(r.stats.views)} views${r.videos ? ` across ${r.videos.length} reels` : ""}`;
     if (r.redemptions != null) return `${full(r.redemptions)} code redemptions`;
-    if (r.lead === "engagement") return `${pct(er(r))} engagement · ${short(r.stats.views)} views`;
-    if (r.lead === "shares") return `${short(r.stats.shares)} shares · ${short(r.stats.views)} views`;
-    return `${short(r.stats.views)} views · ${short(r.stats.likes)} likes`;
+    if (r.lead === "engagement") return `${pct(er(r))} engagement · ${views}`;
+    if (r.lead === "shares") return `${short(r.stats.shares)} shares · ${views}`;
+    return `${views} · ${short(r.stats.likes)} likes`;
   }
   // every collab, newest first: featured reels made with a brand, then the partner work
   const collabs = [...reels.filter((r) => r.partner), ...partnerWork].sort(sorters.newest);
@@ -622,8 +711,9 @@
   // saves stood out more, e.g. "147K views · 6.5K shares" or "18.4K views · 343 saves"
   function headline(r) {
     if (r.series) return `${short(seriesViews(r))} views across ${r.series.length} reels`;
-    const v = r.vs || {};
-    const pick = (v.saves || 0) > (v.shares || 0) ? "saves" : "shares";
+    const B = K.baseline || {};
+    const above = (k, per1k) => (r.stats[k] / r.stats.views) * 1000 / (per1k || 1); // vs the median reel, per 1,000 views
+    const pick = above("saves", B.savesPer1k) > above("shares", B.sharesPer1k) ? "saves" : "shares";
     return `${short(r.stats.views)} views · ${short(r.stats[pick])} ${pick}`;
   }
   const item = (name, text, href, external) => {
@@ -653,7 +743,7 @@
       title: "Collabs",
       items: [
         // the Snackpass media kit link sits once, under Partner Work
-        ...collabs.map((r) => item(r.partner, [r.deal, r.via && `via ${r.via}`, r.code && `code ${r.code}`].filter(Boolean).join(" · "), `#reel-${r.id}`)),
+        ...collabs.map((r) => item(r.partner, [r.deal, r.videos && `${r.videos.length} reels`, r.via && `via ${r.via}`, r.code && `code ${r.code}`].filter(Boolean).join(" · "), `#reel-${r.id}`)),
       ],
       more: ["#partners", "Partner Work →"],
     },
@@ -701,22 +791,26 @@
   function printReel(r) {
     const s = r.stats;
     const note = el("div", { class: "note-body" });
-    note.innerHTML = noteHTML(noteOf(r.id));
+    note.innerHTML = noteHTML(noteFor(r));
     const series = r.series && r.series.reduce((sum, ep) => sum + ep.views, 0);
+    const links = r.videos ? r.videos.map((v) => v.url) : [r.url];
     return el(
       "article",
       { class: "print-reel" },
       el("b", { text: r.title }),
-      el("p", { class: "mono", text: [...kindOf(r), ...where(r), r.posted && day(r.posted), r.code && `Code ${r.code}`, r.url].filter(Boolean).join(" · ") }),
+      el("p", { class: "mono", text: [...kindOf(r), ...where(r), r.posted && (r.videos ? postedDays(r) : day(r.posted)), r.code && `Code ${r.code}`, ...links].filter(Boolean).join(" · ") }),
       el("p", {
         text:
-          `${r.statsNote || `Stats as of ${asOf}`}: ${full(s.views)} views · ${full(s.reach)} reached · ${full(s.shares)} shares · ` +
+          `${statsLabel(r)}: ${full(s.views)} views · ${s.reach != null ? `${full(s.reach)} reached · ` : ""}${full(s.shares)} shares · ` +
           `${full(s.saves)} saves · ${full(s.likes)} likes · ${full(s.comments)} comments · ${pct(er(r))} engagement` +
           (s.avgWatch != null ? ` · ${secs(s.avgWatch)} avg watch` : "") +
           (s.skip != null ? ` · ${pct(s.skip, 0)} skip rate` : "") +
           (r.redemptions != null ? ` · ${full(r.redemptions)} code redemptions` : ""),
       }),
       series ? el("p", { class: "res", text: `Whole series: ${r.series.length} reels, ${full(series)} views` }) : null,
+      r.videos
+        ? el("p", { class: "res", text: "Each reel: " + r.videos.map((v) => `${v.title}, ${full(v.stats.views)} views`).join("; ") })
+        : null,
       note,
       ...(r.results || []).map((x) => el("p", { class: "res", text: `${x.source === "partner" ? "Partner reported" : "Observed"}: ${x.text}` }))
     );

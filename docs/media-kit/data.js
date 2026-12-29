@@ -1,16 +1,11 @@
 // =============================================================
-// @hungy_kt media kit: the numbers and the reels.
+// @hungy_kt media kit: the reels, their links and the page's words.
 //
-// Numbers come from Instagram Insights through Windsor.ai (connector
-// "instagram", account hungy_kt), pulled Dec 21, 2026. A null field means
-// Instagram didn't report it, not zero.
-//
-// Rules for this file:
-//   - Use numbers as pulled. The page rounds them down for display.
-//   - "vs" multiples compare a reel with the median reel from Jun to Dec
-//     2026 (see baseline). Shares and saves are compared per 1,000 views.
-//     Recompute them if the window changes. They aren't industry benchmarks.
-//   - When you refresh the numbers, change asOf too.
+// This file is the words and links. The numbers (every reel's stats, the
+// 2026 totals, followers and audience) live in stats.js, which a daily
+// refresh rewrites from Instagram Insights through Windsor.ai: see
+// tools/media-kit-refresh.md. The page matches each reel here to its stats
+// by the shortcode in its url, so a reel needs its link before it has numbers.
 //
 // Your written notes on each reel live in notes.js, keyed by reel id.
 // Page copy (headline, process steps) lives in index.html.
@@ -18,27 +13,13 @@
 
 window.MEDIA_KIT = {
   sample: false,
-  asOf: "2026-12-21", // the day these numbers were pulled; shown as "As of Dec 2026"
   email: "hungy.ktkim@gmail.com", // content-creation inbox
   instagram: "hungy_kt",
   threads: "hungy_kt", // linked next to Instagram; leave blank to hide
 
-  // ---------- The Short Version: every reel posted in 2026 ----------
-  year: {
-    label: "2026",
-    reels: 305,
-    views: 1460000,
-    shares: 18900,
-    saves: 4100,
-    likes: 53800,
-    over10k: 16,
-    over50k: 5,
-    over100k: 2,
-  },
-
-  // the median reel from Jun to Dec 2026, which every "vs" multiple was worked
-  // out against. Neither is shown on the page (raw numbers only); vs only picks
-  // whether a reel's line in The Short Version shows its shares or its saves
+  // the median reel from Jun to Dec 2026. Not shown on the page (raw numbers
+  // only): it only picks whether a reel's line in The Short Version shows its
+  // shares or its saves, whichever is further above this median per 1,000 views
   baseline: {
     window: "Jun to Dec 2026",
     views: 2900,
@@ -49,57 +30,16 @@ window.MEDIA_KIT = {
     engagement: 3.0, // % = (likes + comments + shares + saves) ÷ views
   },
 
-  // ---------- Audience: follower counts from Insights ----------
-  // total is the followers Instagram has location, age and gender for
-  // (followers is the full count). Cities only list places with 3+ followers.
-  audience: {
-    followers: 892, // Windsor, Dec 22, 2026 at 19:53 UTC
-    total: 876,
-    bayArea: 235, // San Francisco, San Jose, Santa Clara, Mountain View, Sunnyvale,
-    // Fremont, Oakland, Berkeley, Milpitas, Redwood City, South San Francisco,
-    // Cupertino, Emeryville, Union City, San Mateo, San Leandro, Concord
-    cities: [
-      ["San Francisco", 70],
-      ["New York", 53],
-      ["San Jose", 50],
-      ["Calgary", 22],
-      ["Santa Clara", 21],
-      ["Los Angeles", 20],
-    ],
-    ages: [
-      ["13–17", 15],
-      ["18–24", 129],
-      ["25–34", 494],
-      ["35–44", 136],
-      ["45–54", 53],
-      ["55+", 49],
-    ],
-    gender: [
-      ["Women", 326],
-      ["Men", 239],
-      ["Not Specified", 311],
-    ],
-    countries: [
-      ["United States", 606],
-      ["Canada", 60],
-      ["United Kingdom", 52],
-      ["Australia", 36],
-    ],
-  },
-
   // ---------- Featured reels, in this order ----------
   // id:        short and unique; it is the link to the reel's pop-up,
   //            e.g. katiek.im/media-kit/#reel-apple-park
   // url:       the reel's Instagram link (blank shows "Link Coming Soon")
   // cover:     a 9:16 image in covers/, e.g. "covers/apple-park.jpg"
   //            (blank shows a colored card with the view count)
-  // posted:    when it went up, in UTC as Instagram reports it; the page
-  //            shows the date in Pacific time
-  // stats:     avgWatch is in seconds, skip is the % of views that swiped
-  //            away in the first 3 seconds
-  // vs:        multiples against the baseline above (views, shares, saves,
-  //            avgWatch, engagement); not shown, see baseline
-  // statsNote: replaces "Stats as of Dec 2026" above the reel's numbers
+  // statsNote: replaces "Stats" in "Stats · As of Dec 2026" above the reel's
+  //            numbers. Reels under a week old show "Early Stats" on their own.
+  // series:    for a run of reels: each one's url, in order. The reel's own
+  //            url (and stats) are the finale's
   // tag:       an extra label for an organic reel, e.g. "Side Quest"
   // partner:   for a collab, the brand; it then also gets a Partner Work card
   //            (deal, via and lead work as in partnerWork below)
@@ -113,9 +53,6 @@ window.MEDIA_KIT = {
       title: "Dim Sum Symphony",
       place: "Nova Vista Symphony",
       area: "",
-      posted: "2026-03-22T02:27:00Z",
-      stats: { views: 324747, reach: 206620, likes: 20756, comments: 51, saves: 935, shares: 7952, avgWatch: 5.925, skip: 27.0 },
-      vs: { shares: 15, engagement: 3 },
     },
     {
       id: "in-n-out",
@@ -125,9 +62,6 @@ window.MEDIA_KIT = {
       place: "In-N-Out",
       area: "",
       tag: "Side Quest",
-      posted: "2026-06-06T06:09:44Z",
-      stats: { views: 147969, reach: 106577, likes: 8590, comments: 112, saves: 611, shares: 6580, avgWatch: 8.095, skip: 42.9 },
-      vs: { shares: 28, saves: 1.9, engagement: 3.5 },
     },
     {
       id: "korean-food-la",
@@ -136,9 +70,6 @@ window.MEDIA_KIT = {
       title: "Korean Food in LA",
       place: "Jinsol Gukbap + Rōk Cafe",
       area: "Los Angeles",
-      posted: "2026-09-01T00:44:00Z",
-      stats: { views: 18402, reach: 13868, likes: 408, comments: 5, saves: 343, shares: 194, avgWatch: 8.951, skip: 40.9 },
-      vs: { saves: 8.4, shares: 6.7, engagement: 1.7 },
     },
     {
       id: "state-bird",
@@ -147,9 +78,6 @@ window.MEDIA_KIT = {
       title: "State Bird Provisions",
       place: "State Bird Provisions",
       area: "San Francisco",
-      posted: "2026-09-24T17:43:00Z",
-      stats: { views: 19102, reach: 16030, likes: 722, comments: 7, saves: 158, shares: 248, avgWatch: 12.245, skip: 29.4 },
-      vs: { shares: 8.2, saves: 3.7, avgWatch: 1.6, engagement: 2 },
     },
     {
       id: "apple-park",
@@ -159,35 +87,26 @@ window.MEDIA_KIT = {
       place: "Apple Park Visitor Center",
       area: "Cupertino",
       tag: "Side Quest",
-      posted: "2026-09-10T01:54:00Z",
-      // these stats are the finale's; the whole series is listed below
-      stats: { views: 34091, reach: 24712, likes: 1844, comments: 10, saves: 21, shares: 40, avgWatch: 19.706, skip: 23.6 },
-      vs: { avgWatch: 2.5, engagement: 1.9 },
-      statsNote: "The Finale's Stats · As of Dec 2026",
+      statsNote: "The Finale's Stats",
       series: [
-        { url: "https://www.instagram.com/reel/DZ-23h_yInh/", posted: "2026-06-24T20:34:27Z", views: 56420, avgWatch: 15.45 },
-        { url: "https://www.instagram.com/reel/DaCL_c5JW-J/", posted: "2026-06-26T04:33:16Z", views: 3089, avgWatch: 15.26 },
-        { url: "https://www.instagram.com/reel/DaYPbLyJosn/", posted: "2026-07-04T17:10:22Z", views: 2629, avgWatch: 18.859 },
-        { url: "https://www.instagram.com/reel/DaXeH8LPX6X/", posted: "2026-07-04T10:02:13Z", views: 2551, avgWatch: 18.386 },
-        { url: "https://www.instagram.com/reel/DdFNNe0S6gd/", posted: "2026-09-09T21:21:00Z", views: 23366, avgWatch: 23.304 },
-        { url: "https://www.instagram.com/reel/DdFsyojPGDj/", posted: "2026-09-10T01:54:00Z", views: 34091, avgWatch: 19.706 },
+        { url: "https://www.instagram.com/reel/DZ-23h_yInh/" },
+        { url: "https://www.instagram.com/reel/DaCL_c5JW-J/" },
+        { url: "https://www.instagram.com/reel/DaYPbLyJosn/" },
+        { url: "https://www.instagram.com/reel/DaXeH8LPX6X/" },
+        { url: "https://www.instagram.com/reel/DdFNNe0S6gd/" },
+        { url: "https://www.instagram.com/reel/DdFsyojPGDj/" },
       ],
       results: [{ source: "observed", text: "An Apple Park Visitor Center employee recognized me from the reels at checkout." }],
     },
     {
       id: "yutori",
-      // Posted as a trial reel and shared to the main feed by Dec 22, 2026;
-      // the link stayed the same. Stats pulled Dec 22 at 19:52 UTC, about
-      // 51 hours after posting. Multiples computed against the baseline above.
+      // posted as a trial reel, then shared to the main feed; the link stayed
+      // the same. Organic, not a collab
       url: "https://www.instagram.com/reel/DhLTEX9SST1/",
       cover: "covers/yutori.jpg",
       title: "Yutori",
       place: "Yutori",
       area: "Palo Alto",
-      posted: "2026-12-20T16:11:30Z",
-      stats: { views: 21806, reach: 18493, likes: 296, comments: 10, saves: 210, shares: 172, avgWatch: 10.796, skip: 27.7 },
-      vs: { shares: 4.9, saves: 4.3, avgWatch: 1.3 },
-      statsNote: "Early Stats · Dec 2026",
     },
   ],
 
@@ -200,12 +119,26 @@ window.MEDIA_KIT = {
   // lead:        the number the card leads with: "engagement", "shares" or "views"
   // code:        a discount code, if there was one
   // redemptions: code uses, once the brand shares them; replaces views on the card
+  // videos:      more than one reel for the same brand: each one's title, url and
+  //              cover. Its card plays them all, and its numbers are theirs added up
   partnerWork: [
     {
+      id: "q-specialty",
+      partner: "Q Specialty Coffee",
+      deal: "Creator Collab",
+      lead: "views",
+      title: "Q Specialty Coffee",
+      place: "Q Specialty Coffee",
+      area: "San Francisco",
+      videos: [
+        { title: "At the Café", url: "https://www.instagram.com/reel/DhSXHAQBvPC/", cover: "covers/q-specialty-cafe.jpg" },
+        { title: "Strawberry Matcha at Home", url: "https://www.instagram.com/reel/DheAt_zhVZI/", cover: "covers/q-specialty-matcha.jpg" },
+      ],
+    },
+    {
       id: "cafe-kazka",
-      // Posted as a trial reel and shared to the main feed on Dec 21, 2026;
-      // the link stayed the same. Stats pulled Dec 22 at 19:52 UTC, about
-      // 44 hours after posting. Multiples computed against the baseline above.
+      // posted as a trial reel, then shared to the main feed on Dec 21, 2026;
+      // the link stayed the same
       url: "https://www.instagram.com/reel/DhMGMG-BhB0/",
       cover: "covers/cafe-kazka.jpg",
       title: "Café Kazka",
@@ -215,10 +148,6 @@ window.MEDIA_KIT = {
       deal: "Creator Collab",
       via: "Snackpass Creators Program",
       lead: "shares",
-      posted: "2026-12-20T23:38:16Z",
-      stats: { views: 33369, reach: 27593, likes: 427, comments: 10, saves: 517, shares: 973, avgWatch: 10.283, skip: 41.8 },
-      vs: { shares: 18, saves: 7.0, avgWatch: 1.3, engagement: 1.9 },
-      statsNote: "Early Stats · Dec 2026",
     },
     {
       id: "oval-studio",
@@ -230,9 +159,6 @@ window.MEDIA_KIT = {
       title: "Oval Studio Salt Bread",
       place: "Oval Studio",
       area: "",
-      posted: "2026-09-09T16:39:00Z",
-      stats: { views: 4554, reach: 3211, likes: 211, comments: 16, saves: 10, shares: 18, avgWatch: 8.514, skip: 39.5 },
-      vs: { views: 1.5, shares: 2.5, engagement: 1.8 },
     },
     {
       id: "hanpoom-pan",
@@ -246,9 +172,6 @@ window.MEDIA_KIT = {
       title: "Hanpoom Eisenberg Pan",
       place: "Hanpoom",
       area: "",
-      posted: "2026-08-15T02:12:00Z",
-      stats: { views: 5836, reach: 4734, likes: 132, comments: 8, saves: 25, shares: 7, avgWatch: 9.4, skip: 50.9 },
-      vs: { views: 2, saves: 1.9 },
     },
   ],
 

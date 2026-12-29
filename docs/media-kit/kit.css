@@ -205,6 +205,10 @@
   box-shadow: 4px 6px 0 var(--shadow);
 }
 .reel[hidden] { display: none; }
+/* a brand with more than one reel: one card across the row, its reels side by side */
+.reel.multi { grid-column: 1 / -1; }
+.players { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+.video-title { display: block; margin: 0 0 6px; }
 /* the player: Instagram's embed, sized to the card */
 .player { max-width: 540px; margin: 0 auto; }
 .player blockquote.instagram-media { margin: 0; padding: 0; border: 0; background: none; min-width: 0; max-width: none; width: 100%; }
@@ -537,6 +541,8 @@ footer a { color: inherit; }
   .reel { padding: 0 0 12px; }
   .reel .cap { padding: 12px 12px 0; }
   .reel .ig-watch { padding: 0 12px; }
+  .players { gap: 0; }
+  .video-title { margin: 0; padding: 12px 12px 6px; }
   .reel .frame { border-width: 0 0 1.5px; }
   .player iframe.instagram-media { border: 0 !important; border-bottom: 1.5px solid var(--ink) !important; border-radius: 0 !important; }
   .ph-num { font-size: 32px; }
