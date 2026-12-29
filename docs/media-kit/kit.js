@@ -759,12 +759,33 @@
       )
     )
   );
+  // Work With Me: email, Instagram and Threads as big buttons with their icons
+  const icon = (id) => {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "ico");
+    svg.setAttribute("aria-hidden", "true");
+    const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    use.setAttribute("href", `#i-${id}`);
+    svg.append(use);
+    return svg;
+  };
+  const contactChip = (id, label, value, href, color, external) =>
+    el(
+      "a",
+      { class: "contact-link", href, style: `--c: var(--${color})`, ...(external ? { target: "_blank", rel: "noopener" } : {}) },
+      icon(id),
+      // an email address may wrap after its @, never mid-word
+      el("span", {}, el("span", { class: "mono", text: label }), el("b", {}, ...value.split(/(?<=@)/).flatMap((part, i) => (i ? [el("wbr"), part] : [part]))))
+    );
+  const colorsFor = { Instagram: "peach", Threads: "mint" };
   $("[data-brief-contact]").append(
-    el("span", { class: "mono", text: "Work With Me" }),
-    " ",
-    el("a", { href: mailto, text: K.email }),
-    ` · @${K.instagram} on `,
-    ...profileLinks()
+    el("p", { class: "mono", text: "Work With Me" }),
+    el(
+      "div",
+      { class: "contact-links" },
+      contactChip("mail", "Email", K.email, mailto, "yellow"),
+      ...profiles.map((p) => contactChip(p.name.toLowerCase(), p.name, `@${p.name === "Threads" ? K.threads : K.instagram}`, p.url, colorsFor[p.name], true))
+    )
   );
 
   // ---------- Work Together ----------

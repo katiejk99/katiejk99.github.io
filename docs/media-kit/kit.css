@@ -123,8 +123,29 @@
 .brief li a { display: block; color: inherit; text-decoration: none; }
 .brief li a:hover b, .brief li a:focus-visible b { text-decoration: underline; }
 .brief .more { margin-top: auto; align-self: flex-start; font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink); }
-.brief-contact { margin: 16px 0 0; font-size: 17px; }
-.brief-contact a { color: var(--ink); }
+/* Work With Me: big buttons lined up with the three cards above */
+.brief-contact { margin: 22px 0 0; }
+.brief-contact > .mono { margin: 0 0 8px; }
+.contact-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 11px 12px;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--c, #fff);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform .15s, box-shadow .15s;
+}
+.contact-link:hover, .contact-link:focus-visible { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.contact-link .ico { flex: none; width: 30px; height: 30px; }
+.contact-link > span { min-width: 0; }
+.contact-link .mono { display: block; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; }
+.contact-link b { display: block; overflow-wrap: break-word; font-size: 18px; font-weight: 500; line-height: 1.2; }
 
 /* ---------- audience ---------- */
 .aud { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
@@ -533,6 +554,7 @@ footer a { color: inherit; }
   .tile .value { font-size: 34px; }
   .aud { grid-template-columns: 1fr; }
   .brief { grid-template-columns: 1fr; }
+  .contact-links { grid-template-columns: 1fr; gap: 12px; }
   .bar-row { grid-template-columns: minmax(0, 7.5em) 1fr 2.8em; }
   .toolbar { align-items: flex-start; }
   /* phones: cards stay right of the red margin line and reach a little into the
@@ -603,7 +625,13 @@ footer a { color: inherit; }
   .brief { grid-template-columns: 1.5fr 1fr 1fr; gap: 8px; margin-top: 8px; }
   .brief-col:first-child { grid-column: auto; }
   .brief-col { box-shadow: none; break-inside: avoid; padding: 8px 12px; }
-  .brief-contact { margin-top: 8px; font-size: 11pt; }
+  .brief-contact { margin-top: 8px; }
+  .brief-contact > .mono { margin-bottom: 4px; }
+  .contact-links { gap: 8px; }
+  .contact-link { padding: 5px 10px; box-shadow: none; }
+  .contact-link .ico { width: 18px; height: 18px; }
+  .contact-link .mono { font-size: 7.5pt; }
+  .contact-link b { font-size: 10.5pt; }
   #tab-overview .footnote { margin-top: 6px; font-size: 8.5pt; line-height: 1.3; }
   .brief .more { display: none; }
   .brief li { padding: 3px 0; }
