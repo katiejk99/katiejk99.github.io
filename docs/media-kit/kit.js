@@ -164,9 +164,6 @@
     { name: "Instagram", url: `https://www.instagram.com/${K.instagram}/` },
     K.threads && { name: "Threads", url: `https://www.threads.com/@${K.threads}` },
   ].filter(Boolean);
-  const profileLink = (p) => el("a", { href: p.url, target: "_blank", rel: "noopener", text: p.name });
-  const profileLinks = () => profiles.flatMap((p, i) => [i ? " and " : "", profileLink(p)]).filter(Boolean);
-  $("[data-email-line]").append(`${K.email} · @${K.instagram} on `, ...profileLinks());
   $$("[data-as-of]").forEach((n) => (n.textContent = asOfText));
 
   // ---------- The Short Version: headline numbers ----------
@@ -778,15 +775,16 @@
       el("span", {}, el("span", { class: "mono", text: label }), el("b", {}, ...value.split(/(?<=@)/).flatMap((part, i) => (i ? [el("wbr"), part] : [part]))))
     );
   const colorsFor = { Instagram: "peach", Threads: "mint" };
-  $("[data-brief-contact]").append(
-    el("p", { class: "mono", text: "Work With Me" }),
+  // built fresh for each place it shows: the Overview's Work With Me and the Contact tab
+  const contactLinks = () =>
     el(
       "div",
       { class: "contact-links" },
       contactChip("mail", "Email", K.email, mailto, "yellow"),
       ...profiles.map((p) => contactChip(p.name.toLowerCase(), p.name, `@${p.name === "Threads" ? K.threads : K.instagram}`, p.url, colorsFor[p.name], true))
-    )
-  );
+    );
+  $("[data-brief-contact]").append(el("p", { class: "mono", text: "Work With Me" }), contactLinks());
+  $("[data-contact-links]").replaceWith(contactLinks());
 
   // ---------- Work Together ----------
   $("[data-rates-note]").textContent = K.showRates ? "Starting Rates · USD" : "Rates on Request";
