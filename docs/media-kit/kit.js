@@ -158,7 +158,6 @@
   const body = `Hi Katie,\n\nBrand: ${brand}\nWhat we'd like to promote:\nTiming:\nBudget range:\n\nFound you through your media kit.`;
   const mailto = `mailto:${K.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   $$("[data-mailto]").forEach((a) => (a.href = mailto));
-  $("[data-dm]").href = `https://ig.me/m/${K.instagram}`;
   // the profiles, linked: "@hungy_kt on Instagram and Threads"
   const profiles = [
     { name: "Instagram", url: `https://www.instagram.com/${K.instagram}/` },
@@ -864,7 +863,6 @@
       return false;
     }
   }
-  $("[data-copy-email]").addEventListener("click", () => copy(K.email, "Email copied"));
 
   // ---------- hover readout for the audience charts ----------
   const tip = $(".tip");

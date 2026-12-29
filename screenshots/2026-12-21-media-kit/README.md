@@ -47,7 +47,7 @@ IQFluence, ChowNow). Feature claims come mostly from the vendors' own pages.
 | Usage rights priced separately | Restaurant guides | Listed as an add-on |
 | Sections gated behind email or password | Beacons | Not done: a static page can't hide anything securely |
 | Brand-specific versions | Not found in the survey | `?for=` and `?pick=` links: a "Prepared for" stamp, picked reels first, the brand in the email subject |
-| Deal request button | Beacons, Passionfroot | Email button with a pre-filled inquiry (brand, timing, budget), DM link, Copy Email |
+| Deal request button | Beacons, Passionfroot | Email button with a pre-filled inquiry (brand, timing, budget), plus Instagram and Threads buttons, on the Overview and the Contact tab |
 | Custom domain | Beacons (paid) | Already on katiek.im |
 | PDF export | Not from the survey | Save as PDF with every reel's details |
 | Who viewed your kit | Not confirmed for any surveyed tool | Not done: would need an analytics script |
