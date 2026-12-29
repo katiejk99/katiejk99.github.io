@@ -19,21 +19,25 @@ than each `?for=` or `&pick=` link you send.
 
 | File | What goes in it |
 |---|---|
-| `data.js` | Every number: 2026 reel totals, audience counts, the six featured reels, partner work, packages and rates |
-| `notes.js` | Your written note on each reel, keyed by reel id. `==words==` highlights them; the first highlight also shows on the reel's card |
+| `data.js` | The words and links: the six featured reels, partner work (a brand with more than one reel lists them in `videos`), packages and rates |
+| `stats.js` | Every number from Instagram: each reel's stats, the 2026 totals, followers and audience. Written by `tools/media-kit-stats.py`; don't edit it by hand |
+| `notes.js` | Your written note on each reel, keyed by reel id. `==words==` highlights them; the first highlight also shows on the reel's card. `{views}`, `{shares}`, `{saves}` and the like fill in the reel's latest numbers |
 | `covers/` | Reel covers, 9:16 JPGs (up to 720×1280, under 200 KB), named in each reel's `cover`. They're the reels' own Instagram thumbnails (Windsor's `media_thumbnail_url`), saved here because those links expire. A cover shows in the pop-up, and on a card until its Instagram player loads |
 | `index.html` | Page copy: headline, stickers, credentials, how-it-works steps |
 | `kit.js`, `kit.css` | How it renders; builds on `../style.css` |
 
-**Refreshing the numbers:** pull them from Windsor.ai (connector `instagram`,
-account hungy_kt) or Instagram Insights, paste them into `data.js` as they are, and
-change `asOf`, which dates every number on the page ("As of Dec 2026"). The page
-rounds every number down for display (324,747 shows as 324K), and engagement is
-(likes + comments + shares + saves) ÷ views. The page shows raw numbers only, never
-comparisons with your other reels. Each reel's `vs` multiples (against the median
-reel in `baseline`) only choose whether its line in The Short Version shows shares
-or saves. Rates
-stay hidden ("Rates on Request") until `showRates: true`.
+**Refreshing the numbers:** a daily scheduled task pulls them from Windsor.ai
+(connector `instagram`, account hungy_kt), rewrites `stats.js` and merges the
+change. The steps are in `tools/media-kit-refresh.md`, so you can also run them
+yourself. The refresh script refuses a pull that's missing a reel or where views
+went down, and leaves the page as it was. The pull's date sets "As of Dec 2026";
+reels under a week old say "Early Stats". The page rounds every number down for
+display (324,747 shows as 324K), and engagement is (likes + comments + shares +
+saves) ÷ views. The page shows raw numbers only, never comparisons with your other
+reels. The median reel in `baseline` only chooses whether a reel's line in The Short
+Version shows shares or saves. The Beli ranks can't be pulled (Beli's terms ban
+automated access), so they're typed into `index.html`. Rates stay hidden
+("Rates on Request") until `showRates: true`.
 
 **Tabs:** like the main site, the kit shows one section at a time (Overview,
 Audience, Reels, Partners, Rates, Contact), with the tabs pinned to the top of the
@@ -43,7 +47,7 @@ Save as PDF still prints every section.
 **The Short Version:** the one-screen summary at the top, for people who won't
 scroll to the reels: the 2026 totals, each featured reel's views and its shares or
 saves, the audience, the collabs and how to reach you. It's built from
-`data.js`, so it changes with the numbers. Printed or saved as a PDF, it's page 1
+`stats.js`, so it changes with each refresh. Printed or saved as a PDF, it's page 1
 on its own.
 
 **Rules from the handoff:** no em dashes in page copy; feature only the six
