@@ -65,7 +65,7 @@ press **Copy notes.js** (or **Download notes.js**) and paste it over `docs/media
 - `katiek.im/media-kit/#audience` – opens that tab (`#reels`, `#partners`, `#work-together` and `#contact` work the same way)
 - `katiek.im/media-kit/#reel-<id>` – opens one reel's stats and notes over its tab, e.g. `#reel-apple-park`
 - `katiek.im/media-kit/?for=Brand%20Name` – "Prepared for Brand Name", and the email button fills in the brand
-- `katiek.im/media-kit/?for=Brand%20Name&pick=<id>,<id>` – those reels first, marked "Picked for You", e.g. `&pick=yutori,phantom-of-the-opera`
+- `katiek.im/media-kit/?for=Brand%20Name&pick=<id>,<id>` – those reels first, marked "Picked for You", e.g. `&pick=state-bird,phantom-of-the-opera`
 
 **Instagram players:** every card in Featured Reels and Partner Work plays its reel
 through Instagram's embed (from each reel's `url`). Players load once their tab is

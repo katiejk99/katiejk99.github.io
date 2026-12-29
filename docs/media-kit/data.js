@@ -100,14 +100,12 @@ window.MEDIA_KIT = {
       results: [{ source: "observed", text: "An Apple Park Visitor Center employee recognized me from the reels at checkout." }],
     },
     {
-      id: "yutori",
-      // posted as a trial reel, then shared to the main feed; the link stayed
-      // the same. Organic, not a collab
-      url: "https://www.instagram.com/reel/DhLTEX9SST1/",
-      cover: "covers/yutori.jpg",
-      title: "Yutori",
-      place: "Yutori",
-      area: "Palo Alto",
+      id: "korean-food-la",
+      url: "https://www.instagram.com/reel/DcuZP1rv5wZ/",
+      cover: "covers/korean-food-la.jpg",
+      title: "Korean Food in LA",
+      place: "Jinsol Gukbap + Rōk Cafe",
+      area: "Los Angeles",
     },
   ],
 
