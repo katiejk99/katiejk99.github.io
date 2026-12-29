@@ -14,7 +14,7 @@ a time, so the full-page shots are the Overview tab.
 | File | What it shows |
 |---|---|
 | `1-desktop-full.png` | The Overview tab, desktop (1280 wide, 1x) |
-| `2-desktop-top.png` | The top of the page and The Short Version: 2026 totals, best reels, audience and collabs on one screen |
+| `2-desktop-top.png` | The top of the page and The Short Version: 2026 totals, best reels, audience and collabs on one screen, then Work With Me buttons for email, Instagram and Threads |
 | `3-desktop-reels-grid.png` | The Reels tab, two a row: the player (here its cover), then views, shares, saves, the first highlighted note and Stats & Notes |
 | `4-desktop-reel-stats.png` | One reel's pop-up: 8 raw stats, the note |
 | `5-brand-link-top.png` | `?for=Your Brand`: the "Prepared for" stamp |
