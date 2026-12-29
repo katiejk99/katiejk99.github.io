@@ -64,12 +64,13 @@ window.MEDIA_KIT = {
       tag: "Side Quest",
     },
     {
-      id: "korean-food-la",
-      url: "https://www.instagram.com/reel/DcuZP1rv5wZ/",
-      cover: "covers/korean-food-la.jpg",
-      title: "Korean Food in LA",
-      place: "Jinsol Gukbap + Rōk Cafe",
-      area: "Los Angeles",
+      // organic: went to the show and made a reel about it, not a collab
+      id: "phantom-of-the-opera",
+      url: "https://www.instagram.com/reel/Dekmv-4h4lP/",
+      cover: "covers/phantom-of-the-opera.jpg",
+      title: "The Phantom of the Opera",
+      place: "Center for the Performing Arts",
+      area: "San Jose",
     },
     {
       id: "state-bird",

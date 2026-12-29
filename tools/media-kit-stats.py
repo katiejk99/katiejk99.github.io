@@ -2,6 +2,13 @@
 """Write docs/media-kit/stats.js from one pull of Instagram Insights (Windsor.ai).
 
     python3 tools/media-kit-stats.py pull.json
+    python3 tools/media-kit-stats.py --add-reels reels.json
+
+--add-reels is for a reel just added to data.js, between full refreshes:
+reels.json holds only "fetched_at" and "reels" rows (the new reel's, or any
+others to update), and everything else in stats.js stays from the last full
+pull. Reels no longer in data.js are dropped. The next full refresh replaces
+it all.
 
 pull.json holds Windsor's rows as returned (see tools/media-kit-refresh.md for
 the exact queries):
@@ -248,9 +255,13 @@ def year_totals(y):
 
 
 def main():
-    if len(sys.argv) != 2:
+    args = sys.argv[1:]
+    add_only = args[:1] == ["--add-reels"]
+    if add_only:
+        args = args[1:]
+    if len(args) != 1:
         sys.exit(__doc__)
-    pull = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+    pull = json.loads(pathlib.Path(args[0]).read_text(encoding="utf-8"))
     fetched = utc(pull.get("fetched_at"), "fetched_at")
     if fetched > dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=1):
         fail(f"fetched_at {iso(fetched)} is in the future")
@@ -261,19 +272,28 @@ def main():
         if code in rows:
             fail(f"{code} is in reels twice")
         rows[code] = reel_stats(row)
+    old = previous()
+    if add_only:
+        if not old:
+            fail("--add-reels needs a stats.js from a full pull first")
+        linked = set(kit_shortcodes())
+        rows = {**{c: s for c, s in old["reels"].items() if c in linked}, **rows}
     missing = [c for c in kit_shortcodes() if c not in rows]
     if missing:
         fail("these reels from data.js aren't in the pull: " + ", ".join(missing))
 
-    out = {
-        "pulledAt": iso(fetched),
-        "source": "Instagram Insights through Windsor.ai",
-        "year": year_totals(pull.get("year") or {}),
-        "audience": audience(pull.get("audience") or {}, whole(pull.get("followers"), "followers")),
-        "reels": dict(sorted(rows.items())),
-    }
+    if add_only:
+        # the totals, audience and "As of" date stay from the last full pull
+        out = {**old, "reels": dict(sorted(rows.items()))}
+    else:
+        out = {
+            "pulledAt": iso(fetched),
+            "source": "Instagram Insights through Windsor.ai",
+            "year": year_totals(pull.get("year") or {}),
+            "audience": audience(pull.get("audience") or {}, whole(pull.get("followers"), "followers")),
+            "reels": dict(sorted(rows.items())),
+        }
 
-    old = previous()
     if old:
         drops = [
             f"{c} {old['reels'][c]['views']:,} to {s['views']:,}"
