@@ -18,7 +18,7 @@ a time, so the full-page shots are the Overview tab.
 | `3-desktop-reels-grid.png` | The Reels tab, two a row: the player (here its cover), then views, shares, saves, the first highlighted note and Stats & Notes |
 | `4-desktop-reel-stats.png` | One reel's pop-up: 8 raw stats, the note |
 | `5-brand-link-top.png` | `?for=Your Brand`: the "Prepared for" stamp |
-| `6-brand-link-picked-reels.png` | `&pick=yutori,phantom-of-the-opera`: picked reels first |
+| `6-brand-link-picked-reels.png` | `&pick=state-bird,phantom-of-the-opera`: picked reels first |
 | `7-edit-mode-note.png` | `?edit`: writing a note and highlighting words in it |
 | `8-edit-mode-bar.png` | `?edit`: the bar that exports `notes.js` |
 | `9-phone-full.png` | The Overview tab on a phone (390 wide, 1x), with the tabs above it |
