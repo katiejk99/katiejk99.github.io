@@ -75,6 +75,10 @@ check.
 ## Adding a reel
 
 Add it to `data.js` with its `url`. The next refresh pulls its numbers, and
-the page leaves it out until then (the console says so). A note can use
+the page leaves it out until then (the console says so). To show it right
+away, pull just that reel (the per-reel fields above, filtered to its
+shortcode), save `{"fetched_at": ..., "reels": [row]}` and run
+`python3 tools/media-kit-stats.py --add-reels reels.json`. That adds its
+numbers and keeps the rest of `stats.js` from the last full pull. A note can use
 `{views}`, `{shares}`, `{saves}` and the rest, so it stays current: see the
 top of `notes.js`.

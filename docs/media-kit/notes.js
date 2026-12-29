@@ -12,7 +12,7 @@
 window.MEDIA_KIT_NOTES = {
   "dim-sum-symphony": "=={views} views and {shares} shares for a symphony with a movement named after dim sum.==\n\nI'm part of the Nova Vista Symphony and made this for fun during rehearsal. Didn't expect it to blow up.",
   "in-n-out": "=={views} views and {shares} shares.== People don't just watch, they send it to friends.\n\nJust me on a side quest.",
-  "korean-food-la": "=={saves} saves on a gukbap rec==, from {views} views.",
+  "phantom-of-the-opera": "==The Phantom of the Opera on tour at Broadway San Jose, the year it turns 40.==\n\nNot a collab. I just went and made a reel about it, with the $40 rush ticket tip in the caption.",
   "state-bird": "A group dinner at State Bird Provisions. =={shares} shares, and viewers stayed {watch} seconds on average.==\n\nNot a collab. I just really like this restaurant and went with friends.",
   "apple-park": "==Ran to Apple Park five times for a $40 water bottle.== {seriesViews} views across the six reels, and viewers stayed {seriesWatchMin} to {seriesWatchMax} seconds on average.\n\nA side quest, with my running mixed in.",
   "cafe-kazka": "==A Peninsula café rec that strangers sent 500+ times in its first day.==\n\nA creator collab through the Snackpass Creators Program.",

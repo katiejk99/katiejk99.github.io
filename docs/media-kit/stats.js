@@ -201,17 +201,6 @@ window.MEDIA_KIT_STATS = {
       "avgWatch": 9.399,
       "skip": 50.9
     },
-    "DcuZP1rv5wZ": {
-      "posted": "2026-09-01T00:44:06Z",
-      "views": 18411,
-      "reach": 13868,
-      "likes": 408,
-      "comments": 5,
-      "saves": 343,
-      "shares": 194,
-      "avgWatch": 8.95,
-      "skip": 40.9
-    },
     "DdEtF3kTPU7": {
       "posted": "2026-09-09T16:39:07Z",
       "views": 4558,
@@ -255,6 +244,17 @@ window.MEDIA_KIT_STATS = {
       "shares": 248,
       "avgWatch": 12.247,
       "skip": 29.4
+    },
+    "Dekmv-4h4lP": {
+      "posted": "2026-10-16T22:37:21Z",
+      "views": 9977,
+      "reach": 6978,
+      "likes": 824,
+      "comments": 14,
+      "saves": 27,
+      "shares": 14,
+      "avgWatch": 9.072,
+      "skip": 38.0
     },
     "DhLTEX9SST1": {
       "posted": "2026-12-20T16:11:30Z",
