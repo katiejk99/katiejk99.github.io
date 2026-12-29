@@ -158,15 +158,11 @@
   const body = `Hi Katie,\n\nBrand: ${brand}\nWhat we'd like to promote:\nTiming:\nBudget range:\n\nFound you through your media kit.`;
   const mailto = `mailto:${K.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   $$("[data-mailto]").forEach((a) => (a.href = mailto));
-  $("[data-dm]").href = `https://ig.me/m/${K.instagram}`;
   // the profiles, linked: "@hungy_kt on Instagram and Threads"
   const profiles = [
     { name: "Instagram", url: `https://www.instagram.com/${K.instagram}/` },
     K.threads && { name: "Threads", url: `https://www.threads.com/@${K.threads}` },
   ].filter(Boolean);
-  const profileLink = (p) => el("a", { href: p.url, target: "_blank", rel: "noopener", text: p.name });
-  const profileLinks = () => profiles.flatMap((p, i) => [i ? " and " : "", profileLink(p)]).filter(Boolean);
-  $("[data-email-line]").append(`${K.email} · @${K.instagram} on `, ...profileLinks());
   $$("[data-as-of]").forEach((n) => (n.textContent = asOfText));
 
   // ---------- The Short Version: headline numbers ----------
@@ -778,15 +774,16 @@
       el("span", {}, el("span", { class: "mono", text: label }), el("b", {}, ...value.split(/(?<=@)/).flatMap((part, i) => (i ? [el("wbr"), part] : [part]))))
     );
   const colorsFor = { Instagram: "peach", Threads: "mint" };
-  $("[data-brief-contact]").append(
-    el("p", { class: "mono", text: "Work With Me" }),
+  // built fresh for each place it shows: the Overview's Work With Me and the Contact tab
+  const contactLinks = () =>
     el(
       "div",
       { class: "contact-links" },
       contactChip("mail", "Email", K.email, mailto, "yellow"),
       ...profiles.map((p) => contactChip(p.name.toLowerCase(), p.name, `@${p.name === "Threads" ? K.threads : K.instagram}`, p.url, colorsFor[p.name], true))
-    )
-  );
+    );
+  $("[data-brief-contact]").append(el("p", { class: "mono", text: "Work With Me" }), contactLinks());
+  $("[data-contact-links]").replaceWith(contactLinks());
 
   // ---------- Work Together ----------
   $("[data-rates-note]").textContent = K.showRates ? "Starting Rates · USD" : "Rates on Request";
@@ -866,7 +863,6 @@
       return false;
     }
   }
-  $("[data-copy-email]").addEventListener("click", () => copy(K.email, "Email copied"));
 
   // ---------- hover readout for the audience charts ----------
   const tip = $(".tip");

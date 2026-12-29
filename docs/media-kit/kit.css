@@ -491,9 +491,11 @@ dialog.sheet::backdrop { background: rgba(37, 34, 30, .5); }
 .steps b { display: block; font-size: 17px; font-weight: 500; color: var(--ink); }
 
 /* ---------- contact ---------- */
-.contact-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+/* the same Email, Instagram and Threads buttons as the Overview, centered, then
+   Save as PDF under them */
+.contact .contact-links { max-width: 780px; margin: 0 auto; text-align: left; }
+.contact-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px !important; }
 .contact-btns .btn { margin: 0; }
-.contact .email-line { margin-top: 4px; font-size: 14px; letter-spacing: .03em; text-transform: none; }
 footer a { color: inherit; }
 
 /* ---------- edit mode, readouts ---------- */
