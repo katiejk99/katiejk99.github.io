@@ -1,33 +1,32 @@
 // Written by tools/media-kit-stats.py from Instagram Insights (Windsor.ai).
 // Don't edit by hand: the next refresh replaces it. See tools/media-kit-refresh.md.
 window.MEDIA_KIT_STATS = {
-  "pulledAt": "2026-12-29T17:10:27Z",
+  "pulledAt": "2026-12-30T12:15:00Z",
   "source": "Instagram Insights through Windsor.ai",
   "year": {
     "label": "2026",
-    "reels": 310,
-    "views": 1499256,
+    "reels": 311,
+    "views": 1500326,
     "shares": 19753,
-    "saves": 4572,
-    "likes": 54416,
+    "saves": 4576,
+    "likes": 54443,
     "over10k": 16,
     "over50k": 5,
     "over100k": 2
   },
   "audience": {
-    "followers": 948,
-    "total": 896,
-    "bayArea": 257,
+    "followers": 962,
+    "total": 931,
+    "bayArea": 264,
     "bayAreaCities": [
       "Berkeley",
       "Concord",
       "Cupertino",
-      "Dublin",
       "Fremont",
+      "Hayward",
       "Milpitas",
       "Mountain View",
       "Oakland",
-      "Palo Alto",
       "Redwood City",
       "San Francisco",
       "San Jose",
@@ -44,12 +43,12 @@ window.MEDIA_KIT_STATS = {
         69
       ],
       [
-        "San Jose",
-        56
+        "New York",
+        59
       ],
       [
-        "New York",
-        53
+        "San Jose",
+        58
       ],
       [
         "Santa Clara",
@@ -71,15 +70,15 @@ window.MEDIA_KIT_STATS = {
       ],
       [
         "18–24",
-        129
+        134
       ],
       [
         "25–34",
-        507
+        533
       ],
       [
         "35–44",
-        142
+        146
       ],
       [
         "45–54",
@@ -93,33 +92,33 @@ window.MEDIA_KIT_STATS = {
     "gender": [
       [
         "Women",
-        333
+        355
       ],
       [
         "Men",
-        242
+        243
       ],
       [
         "Not Specified",
-        321
+        333
       ]
     ],
     "countries": [
       [
         "United States",
-        627
+        656
       ],
       [
         "Canada",
-        60
+        61
       ],
       [
         "United Kingdom",
-        53
+        54
       ],
       [
         "Australia",
-        34
+        36
       ]
     ]
   },
@@ -128,7 +127,7 @@ window.MEDIA_KIT_STATS = {
       "posted": "2026-03-22T02:27:08Z",
       "views": 324765,
       "reach": 206620,
-      "likes": 20737,
+      "likes": 20735,
       "comments": 51,
       "saves": 935,
       "shares": 7952,
@@ -203,13 +202,13 @@ window.MEDIA_KIT_STATS = {
     },
     "DcuZP1rv5wZ": {
       "posted": "2026-09-01T00:44:06Z",
-      "views": 18411,
+      "views": 18413,
       "reach": 13868,
       "likes": 408,
       "comments": 5,
       "saves": 343,
       "shares": 194,
-      "avgWatch": 8.95,
+      "avgWatch": 8.949,
       "skip": 40.9
     },
     "DdEtF3kTPU7": {
@@ -220,7 +219,7 @@ window.MEDIA_KIT_STATS = {
       "comments": 16,
       "saves": 10,
       "shares": 18,
-      "avgWatch": 8.513,
+      "avgWatch": 8.512,
       "skip": 39.5
     },
     "DdFNNe0S6gd": {
@@ -236,13 +235,13 @@ window.MEDIA_KIT_STATS = {
     },
     "DdFsyojPGDj": {
       "posted": "2026-09-10T01:54:31Z",
-      "views": 34116,
-      "reach": 24738,
-      "likes": 1845,
+      "views": 34118,
+      "reach": 24740,
+      "likes": 1846,
       "comments": 10,
       "saves": 20,
       "shares": 40,
-      "avgWatch": 19.695,
+      "avgWatch": 19.694,
       "skip": 23.6
     },
     "Ddra67CNXJA": {
@@ -264,41 +263,41 @@ window.MEDIA_KIT_STATS = {
       "comments": 14,
       "saves": 27,
       "shares": 14,
-      "avgWatch": 9.072,
+      "avgWatch": 9.071,
       "skip": 38.0
     },
     "DhMGMG-BhB0": {
       "posted": "2026-12-20T23:38:16Z",
-      "views": 42111,
-      "reach": 35050,
-      "likes": 565,
+      "views": 42841,
+      "reach": 35868,
+      "likes": 579,
       "comments": 12,
-      "saves": 671,
-      "shares": 1310,
-      "avgWatch": 10.612,
+      "saves": 682,
+      "shares": 1350,
+      "avgWatch": 10.631,
       "skip": 41.1
     },
     "DhSXHAQBvPC": {
       "posted": "2026-12-23T10:01:28Z",
-      "views": 3927,
-      "reach": 3090,
-      "likes": 80,
+      "views": 3951,
+      "reach": 3113,
+      "likes": 83,
       "comments": 5,
       "saves": 18,
       "shares": 38,
-      "avgWatch": 7.714,
-      "skip": 42.8
+      "avgWatch": 7.702,
+      "skip": 42.9
     },
     "DheAt_zhVZI": {
       "posted": "2026-12-27T22:38:04Z",
-      "views": 3472,
-      "reach": 2719,
-      "likes": 46,
+      "views": 3578,
+      "reach": 2767,
+      "likes": 48,
       "comments": 5,
       "saves": 5,
       "shares": 0,
-      "avgWatch": 9.402,
-      "skip": 36.0
+      "avgWatch": 9.362,
+      "skip": 36.4
     }
   }
 };
