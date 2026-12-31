@@ -1,27 +1,27 @@
 // Written by tools/media-kit-stats.py from Instagram Insights (Windsor.ai).
 // Don't edit by hand: the next refresh replaces it. See tools/media-kit-refresh.md.
 window.MEDIA_KIT_STATS = {
-  "pulledAt": "2026-12-30T12:15:00Z",
+  "pulledAt": "2026-12-31T12:16:38Z",
   "source": "Instagram Insights through Windsor.ai",
   "year": {
     "label": "2026",
-    "reels": 311,
-    "views": 1500326,
-    "shares": 19753,
-    "saves": 4576,
-    "likes": 54443,
+    "reels": 314,
+    "views": 1510335,
+    "shares": 19892,
+    "saves": 4624,
+    "likes": 54559,
     "over10k": 16,
     "over50k": 5,
     "over100k": 2
   },
   "audience": {
-    "followers": 962,
-    "total": 931,
-    "bayArea": 264,
+    "followers": 968,
+    "total": 960,
+    "bayArea": 265,
     "bayAreaCities": [
       "Berkeley",
-      "Concord",
       "Cupertino",
+      "Dublin",
       "Fremont",
       "Hayward",
       "Milpitas",
@@ -40,19 +40,19 @@ window.MEDIA_KIT_STATS = {
     "cities": [
       [
         "San Francisco",
-        69
+        70
       ],
       [
         "New York",
-        59
+        60
       ],
       [
         "San Jose",
-        58
+        56
       ],
       [
         "Santa Clara",
-        23
+        24
       ],
       [
         "Calgary",
@@ -60,7 +60,7 @@ window.MEDIA_KIT_STATS = {
       ],
       [
         "Los Angeles",
-        18
+        19
       ]
     ],
     "ages": [
@@ -70,19 +70,19 @@ window.MEDIA_KIT_STATS = {
       ],
       [
         "18–24",
-        134
+        143
       ],
       [
         "25–34",
-        533
+        550
       ],
       [
         "35–44",
-        146
+        148
       ],
       [
         "45–54",
-        54
+        55
       ],
       [
         "55+",
@@ -92,42 +92,42 @@ window.MEDIA_KIT_STATS = {
     "gender": [
       [
         "Women",
-        355
+        368
       ],
       [
         "Men",
-        243
+        245
       ],
       [
         "Not Specified",
-        333
+        347
       ]
     ],
     "countries": [
       [
         "United States",
-        656
+        672
       ],
       [
         "Canada",
-        61
+        65
       ],
       [
         "United Kingdom",
-        54
+        56
       ],
       [
         "Australia",
-        36
+        39
       ]
     ]
   },
   "reels": {
     "DWK3saUjChm": {
       "posted": "2026-03-22T02:27:08Z",
-      "views": 324765,
+      "views": 324766,
       "reach": 206620,
-      "likes": 20735,
+      "likes": 20732,
       "comments": 51,
       "saves": 935,
       "shares": 7952,
@@ -202,7 +202,7 @@ window.MEDIA_KIT_STATS = {
     },
     "DcuZP1rv5wZ": {
       "posted": "2026-09-01T00:44:06Z",
-      "views": 18413,
+      "views": 18414,
       "reach": 13868,
       "likes": 408,
       "comments": 5,
@@ -235,19 +235,19 @@ window.MEDIA_KIT_STATS = {
     },
     "DdFsyojPGDj": {
       "posted": "2026-09-10T01:54:31Z",
-      "views": 34118,
-      "reach": 24740,
+      "views": 34120,
+      "reach": 24743,
       "likes": 1846,
       "comments": 10,
       "saves": 20,
       "shares": 40,
-      "avgWatch": 19.694,
+      "avgWatch": 19.693,
       "skip": 23.6
     },
     "Ddra67CNXJA": {
       "posted": "2026-09-24T17:43:23Z",
-      "views": 19119,
-      "reach": 16050,
+      "views": 19123,
+      "reach": 16053,
       "likes": 722,
       "comments": 7,
       "saves": 158,
@@ -257,47 +257,47 @@ window.MEDIA_KIT_STATS = {
     },
     "Dekmv-4h4lP": {
       "posted": "2026-10-16T22:37:21Z",
-      "views": 9977,
+      "views": 9978,
       "reach": 6978,
       "likes": 824,
       "comments": 14,
       "saves": 27,
       "shares": 14,
-      "avgWatch": 9.071,
+      "avgWatch": 9.07,
       "skip": 38.0
     },
     "DhMGMG-BhB0": {
       "posted": "2026-12-20T23:38:16Z",
-      "views": 42841,
-      "reach": 35868,
-      "likes": 579,
+      "views": 43761,
+      "reach": 36681,
+      "likes": 596,
       "comments": 12,
-      "saves": 682,
-      "shares": 1350,
-      "avgWatch": 10.631,
-      "skip": 41.1
+      "saves": 702,
+      "shares": 1390,
+      "avgWatch": 10.694,
+      "skip": 41.0
     },
     "DhSXHAQBvPC": {
       "posted": "2026-12-23T10:01:28Z",
-      "views": 3951,
-      "reach": 3113,
+      "views": 3971,
+      "reach": 3126,
       "likes": 83,
       "comments": 5,
       "saves": 18,
       "shares": 38,
-      "avgWatch": 7.702,
-      "skip": 42.9
+      "avgWatch": 7.7,
+      "skip": 42.8
     },
     "DheAt_zhVZI": {
       "posted": "2026-12-27T22:38:04Z",
-      "views": 3578,
-      "reach": 2767,
-      "likes": 48,
+      "views": 3643,
+      "reach": 2802,
+      "likes": 49,
       "comments": 5,
       "saves": 5,
       "shares": 0,
-      "avgWatch": 9.362,
-      "skip": 36.4
+      "avgWatch": 9.371,
+      "skip": 36.7
     }
   }
 };
